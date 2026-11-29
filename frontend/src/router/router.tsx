@@ -35,6 +35,15 @@ export const router = createBrowserRouter([
               Component: (await import('../features/certificates/components/PublicCertificateView')).PublicCertificateView,
             }),
           },
+          // Reportar un certificado y consultar el seguimiento, sin cuenta
+          {
+            path: '/verificar/:code/reportar',
+            lazy: async () => ({ Component: (await import('../features/reports/components/PublicReportView')).PublicReportView }),
+          },
+          {
+            path: '/seguimiento/:trackingCode?',
+            lazy: async () => ({ Component: (await import('../features/reports/components/PublicReportStatusView')).PublicReportStatusView }),
+          },
         ],
       },
 
@@ -57,6 +66,56 @@ export const router = createBrowserRouter([
                   {
                     path: 'clientes',
                     lazy: async () => ({ Component: (await import('../features/customers/components/CustomersView')).CustomersView }),
+                  },
+                  {
+                    path: 'recordatorios',
+                    lazy: async () => ({ Component: (await import('../features/reminders/components/RemindersView')).RemindersView }),
+                  },
+                  {
+                    path: 'equipos',
+                    lazy: async () => ({ Component: (await import('../features/equipment/components/EquipmentView')).EquipmentView }),
+                  },
+                ],
+              },
+              // Ordenes: todo el personal (el tecnico solo ve las suyas, lo filtra la API)
+              {
+                path: 'ordenes',
+                lazy: async () => ({ Component: (await import('../features/orders/components/OrdersView')).OrdersView }),
+              },
+              {
+                path: 'ordenes/:id',
+                lazy: async () => ({ Component: (await import('../features/orders/components/OrderDetailView')).OrderDetailView }),
+              },
+              // Detalle de un reporte: Admin, o el tecnico si el certificado es suyo
+              {
+                element: <ProtectedRoute roles={['Admin', 'Technician']} />,
+                children: [
+                  {
+                    path: 'reportes/:id',
+                    lazy: async () => ({ Component: (await import('../features/reports/components/ReportDetailView')).ReportDetailView }),
+                  },
+                ],
+              },
+              // Ficha del equipo: el tecnico tambien la ve (HU-07)
+              {
+                path: 'equipos/:id',
+                lazy: async () => ({ Component: (await import('../features/equipment/components/EquipmentDetailView')).EquipmentDetailView }),
+              },
+              // Solo Admin
+              {
+                element: <ProtectedRoute roles={['Admin']} />,
+                children: [
+                  {
+                    path: 'reportes',
+                    lazy: async () => ({ Component: (await import('../features/reports/components/ReportsView')).ReportsView }),
+                  },
+                  {
+                    path: 'empleados',
+                    lazy: async () => ({ Component: (await import('../features/employees/components/EmployeesView')).EmployeesView }),
+                  },
+                  {
+                    path: 'categorias',
+                    lazy: async () => ({ Component: (await import('../features/equipment/components/CategoriesView')).CategoriesView }),
                   },
                 ],
               },

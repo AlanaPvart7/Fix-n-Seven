@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { extraerMensajeErrorBackend } from '../../../shared/api/errors'
 import { ErrorState, LoadingState } from '../../../shared/components/Feedback'
 import { formatearFecha } from '../../../shared/utils/format'
@@ -80,6 +80,14 @@ export function PublicCertificateView() {
           )}
         </div>
       )}
+
+      <div className={`${card} flex flex-wrap items-center justify-between gap-3`}>
+        <p className="text-sm text-gray-600 dark:text-gray-400">¿El equipo no coincide con lo que dice este certificado?</p>
+        <Link to={`/verificar/${cert.verificationCode}/reportar`}
+          className="btn border-gray-200 bg-white text-gray-800 hover:border-gray-300 dark:border-gray-700/60 dark:bg-gray-800 dark:text-gray-300">
+          Reportar un problema
+        </Link>
+      </div>
 
       <p className="text-xs leading-relaxed text-gray-400 dark:text-gray-500">{cert.disclaimer}</p>
     </div>

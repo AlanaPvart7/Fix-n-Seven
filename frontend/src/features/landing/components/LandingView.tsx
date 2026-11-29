@@ -62,6 +62,9 @@ export function LandingView() {
             </button>
           </div>
           <p className="mt-3 text-xs text-gray-400 dark:text-gray-500">No necesita cuenta. Nunca se muestran datos del dueño.</p>
+          <Link to="/seguimiento" className="mt-2 inline-block text-xs font-medium text-violet-500 hover:text-violet-600">
+            ¿Reportó un certificado? Consulte el seguimiento →
+          </Link>
         </form>
       </section>
     </div>

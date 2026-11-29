@@ -5,7 +5,7 @@ namespace FixnSeven.Application.Features.Certificates;
 public static class CertificateMapper
 {
     public const string Disclaimer =
-        "Este certificado solo afirma que un tecnico identificado inspecciono el equipo en esa fecha y obtuvo ese resultado. " +
+        "Este certificado solo afirma que un técnico identificado inspeccionó el equipo en esa fecha y obtuvo ese resultado. " +
         "No garantiza el precio, la propiedad, el origen legal ni el funcionamiento futuro del equipo. " +
         "Fix n' Seven no participa en la compra, la venta ni los precios.";
 

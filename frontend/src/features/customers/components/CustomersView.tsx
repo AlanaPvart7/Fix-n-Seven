@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Button } from '../../../shared/components/Button'
 import { EmptyState, ErrorState, LoadingState, SuccessBanner } from '../../../shared/components/Feedback'
 import { Modal } from '../../../shared/components/Modal'
@@ -84,6 +85,10 @@ export function CustomersView() {
                       <td className="whitespace-nowrap px-5 py-3">{c.phone}</td>
                       <td className="hidden whitespace-nowrap px-5 py-3 sm:table-cell">{c.email ?? '—'}</td>
                       <td className="whitespace-nowrap px-5 py-3 text-right">
+                        <Link to={`/app/equipos?cliente=${c.id}&nombre=${encodeURIComponent(c.fullName)}`}
+                          className="mr-4 font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                          Equipos
+                        </Link>
                         <button onClick={() => { setAviso(null); setEditing(c) }}
                           className="cursor-pointer font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400">
                           Editar

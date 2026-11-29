@@ -20,7 +20,18 @@ export const NAV_GROUPS: NavGroup[] = [
     title: 'Taller',
     items: [
       { to: '/app', label: 'Inicio', icon: 'home', roles: ['Admin', 'Reception', 'Technician'] },
+      { to: '/app/ordenes', label: 'Órdenes', icon: 'orders', roles: ['Admin', 'Reception', 'Technician'] },
       { to: '/app/clientes', label: 'Clientes', icon: 'customers', roles: ['Admin', 'Reception'] },
+      { to: '/app/equipos', label: 'Equipos', icon: 'equipment', roles: ['Admin', 'Reception'] },
+      { to: '/app/recordatorios', label: 'Recordatorios', icon: 'reminders', roles: ['Admin', 'Reception'] },
+      { to: '/app/reportes', label: 'Reportes', icon: 'reports', roles: ['Admin'] },
+    ],
+  },
+  {
+    title: 'Administración',
+    items: [
+      { to: '/app/empleados', label: 'Equipo de trabajo', icon: 'team', roles: ['Admin'] },
+      { to: '/app/categorias', label: 'Categorías', icon: 'settings', roles: ['Admin'] },
     ],
   },
 ]
