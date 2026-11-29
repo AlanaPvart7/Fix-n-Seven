@@ -46,6 +46,22 @@ builder.Services.AddSingleton<ITokenService, JwtTokenService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentTenant, JwtCurrentTenant>();
 
+// CORS (clase 15): origenes permitidos desde el .env, con soporte de comodin de subdominio
+var corsAllowedOrigins = Environment.GetEnvironmentVariable("CORS_ALLOWED_ORIGINS")
+    ?? throw new InvalidOperationException("Falta CORS_ALLOWED_ORIGINS en el .env");
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("PoliticaCorsFixnSeven", policy =>
+    {
+        var origenes = corsAllowedOrigins.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        policy.WithOrigins(origenes)
+              .SetIsOriginAllowedToAllowWildcardSubdomains()
+              .AllowAnyHeader()                              // Content-Type y Authorization: Bearer
+              .AllowAnyMethod()
+              .WithExposedHeaders("Content-Disposition");    // para leer el nombre del PDF
+    });
+});
+
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
@@ -59,6 +75,7 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference();    // interfaz visual en /scalar/v1
 }
 
+app.UseCors("PoliticaCorsFixnSeven");   // antes de la autenticacion y de MapControllers
 app.UseAuthentication();   // 1. quien eres (lee el token)
 app.UseAuthorization();    // 2. que puedes hacer (roles)
 
