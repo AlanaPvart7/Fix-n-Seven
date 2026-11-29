@@ -5,8 +5,18 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fix n' Seven</title>
+    <script>
+      // Aplica el tema guardado ANTES de pintar, para que no parpadee (patron de Mosaic)
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.classList.add('dark')
+        document.documentElement.style.colorScheme = 'dark'
+      }
+    </script>
   </head>
-  <body>
+  <body class="font-inter antialiased bg-gray-100 dark:bg-gray-900 text-gray-600 dark:text-gray-400">
+    <script>
+      if (localStorage.getItem('sidebar-expanded') === 'true') document.body.classList.add('sidebar-expanded')
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -59,9 +59,9 @@ export function CustomerForm({ customer, onSaved, onCancel }: CustomerFormProps)
 
       <ServerErrorBanner message={errorServidor} />
 
-      <div className="flex justify-end gap-2 pt-2">
+      <div className="flex justify-end gap-2 border-t border-gray-200 pt-4 dark:border-gray-700/60">
         <Button type="button" variant="secondary" onClick={onCancel} disabled={isSubmitting}>Cancelar</Button>
-        <Button type="submit" disabled={!isValid} loading={isSubmitting}>
+        <Button type="submit" variant="accent" disabled={!isValid} loading={isSubmitting}>
           {customer ? 'Guardar cambios' : 'Registrar cliente'}
         </Button>
       </div>

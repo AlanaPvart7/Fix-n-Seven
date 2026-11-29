@@ -6,14 +6,15 @@ interface PageHeaderProps {
   actions?: ReactNode
 }
 
+// Cabecera de pagina de Mosaic: titulo a la izquierda, acciones a la derecha
 export function PageHeader({ title, subtitle, actions }: PageHeaderProps) {
   return (
-    <div className="mb-6 flex flex-col gap-4 border-b border-slate-800 pb-6 sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <h1 className="text-2xl font-bold text-white md:text-3xl">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-slate-400">{subtitle}</p>}
+    <div className="mb-8 sm:flex sm:items-center sm:justify-between">
+      <div className="mb-4 sm:mb-0">
+        <h1 className="text-2xl font-bold text-gray-800 md:text-3xl dark:text-gray-100">{title}</h1>
+        {subtitle && <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{subtitle}</p>}
       </div>
-      {actions && <div className="flex flex-wrap gap-2 self-start sm:self-auto">{actions}</div>}
+      {actions && <div className="grid grid-flow-col justify-start gap-2 sm:auto-cols-max sm:justify-end">{actions}</div>}
     </div>
   )
 }

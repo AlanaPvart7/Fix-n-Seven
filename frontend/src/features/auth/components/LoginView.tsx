@@ -37,12 +37,12 @@ export function LoginView() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
       <div>
-        <h1 className="text-2xl font-bold text-white">Iniciar sesión</h1>
-        <p className="mt-1 text-sm text-slate-400">Personal del taller o del distribuidor.</p>
+        <h1 className="mb-1 text-3xl font-bold text-gray-800 dark:text-gray-100">¡Bienvenido! ✨</h1>
+        <p className="text-sm text-gray-500 dark:text-gray-400">Personal del taller o del distribuidor.</p>
       </div>
 
       {sessionExpired && (
-        <div className="flex items-start justify-between gap-2 rounded-lg border border-amber-500/40 bg-amber-950/40 p-3 text-sm text-amber-300">
+        <div className="flex items-start justify-between gap-2 rounded-lg bg-yellow-500 px-3 py-2 text-sm text-white">
           <span>⏰ Su sesión venció. Vuelva a iniciar sesión.</span>
           <button type="button" onClick={dismissExpired} className="cursor-pointer">✕</button>
         </div>
@@ -60,13 +60,13 @@ export function LoginView() {
 
       <ServerErrorBanner message={errorServidor} />
 
-      <Button type="submit" className="w-full" disabled={!isValid} loading={isSubmitting}>
+      <Button type="submit" variant="accent" className="w-full" disabled={!isValid} loading={isSubmitting}>
         {isSubmitting ? 'Verificando...' : 'Entrar'}
       </Button>
 
-      <p className="text-center text-sm text-slate-400">
+      <p className="border-t border-gray-100 pt-5 text-sm text-gray-500 dark:border-gray-700/60 dark:text-gray-400">
         ¿Su taller aún no tiene cuenta?{' '}
-        <Link to="/registro" className="font-medium text-teal-400 hover:text-teal-300">Registrar empresa</Link>
+        <Link to="/registro" className="font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400">Registrar empresa</Link>
       </p>
     </form>
   )

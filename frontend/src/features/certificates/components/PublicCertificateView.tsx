@@ -27,14 +27,17 @@ export function PublicCertificateView() {
   }
 
   const valido = cert.status === 'Vigente'
+  const card = 'rounded-xl bg-white p-5 shadow-xs dark:bg-gray-800'
+  const dt = 'text-xs font-semibold uppercase text-gray-400 dark:text-gray-500'
+  const dd = 'mt-1 font-medium text-gray-800 dark:text-gray-100'
   return (
     <div className="space-y-6">
-      <div className={`rounded-2xl border p-6 ${valido ? 'border-emerald-500/40 bg-emerald-950/30' : 'border-red-500/40 bg-red-950/30'}`}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className={`${card} border-l-4 ${valido ? 'border-green-500' : 'border-red-500'}`}>
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-xs uppercase tracking-wide text-slate-400">Certificado {cert.verificationCode}</p>
-            <h1 className="mt-1 text-2xl font-bold text-white">{cert.brand} {cert.model}</h1>
-            <p className="text-sm text-slate-400">{cert.equipmentType} · Identificador {cert.maskedIdentifier}</p>
+            <p className={dt}>Certificado {cert.verificationCode}</p>
+            <h1 className="mt-1 text-2xl font-bold text-gray-800 dark:text-gray-100">{cert.brand} {cert.model}</h1>
+            <p className="text-sm">{cert.equipmentType} · Identificador {cert.maskedIdentifier}</p>
           </div>
           <div className="flex flex-col items-end gap-2">
             <CertificateStatusBadge status={cert.status} />
@@ -42,7 +45,7 @@ export function PublicCertificateView() {
           </div>
         </div>
         {!valido && (
-          <p className="mt-4 rounded-lg bg-red-900/40 p-3 text-sm font-semibold text-red-200">
+          <p className="mt-4 rounded-lg bg-red-500 px-3 py-2 text-sm font-semibold text-white">
             {cert.status === 'Revocado'
               ? `CERTIFICADO NO VÁLIDO: fue revocado el ${formatearFecha(cert.revokedAt)}.`
               : `CERTIFICADO NO VÁLIDO: venció el ${formatearFecha(cert.expiresAt)}.`}
@@ -50,36 +53,35 @@ export function PublicCertificateView() {
         )}
       </div>
 
-      <dl className="grid gap-4 rounded-xl border border-slate-800 bg-slate-800/40 p-5 sm:grid-cols-2">
-        <div><dt className="text-xs text-slate-500">Inspeccionado por</dt><dd className="text-white">{cert.workshopName}</dd></div>
-        <div><dt className="text-xs text-slate-500">Técnico</dt><dd className="text-white">{cert.technicianName}</dd></div>
-        <div><dt className="text-xs text-slate-500">Emitido</dt><dd className="text-white">{formatearFecha(cert.issuedAt)}</dd></div>
-        <div><dt className="text-xs text-slate-500">Vence</dt><dd className="text-white">{formatearFecha(cert.expiresAt)}</dd></div>
+      <dl className={`${card} grid gap-4 sm:grid-cols-2`}>
+        <div><dt className={dt}>Inspeccionado por</dt><dd className={dd}>{cert.workshopName}</dd></div>
+        <div><dt className={dt}>Técnico</dt><dd className={dd}>{cert.technicianName}</dd></div>
+        <div><dt className={dt}>Emitido</dt><dd className={dd}>{formatearFecha(cert.issuedAt)}</dd></div>
+        <div><dt className={dt}>Vence</dt><dd className={dd}>{formatearFecha(cert.expiresAt)}</dd></div>
         {cert.publicSummary && (
-          <div className="sm:col-span-2"><dt className="text-xs text-slate-500">Resumen para compradores</dt><dd className="text-white">{cert.publicSummary}</dd></div>
+          <div className="sm:col-span-2"><dt className={dt}>Resumen para compradores</dt><dd className={dd}>{cert.publicSummary}</dd></div>
         )}
       </dl>
 
       {cert.ownerInfo && (
-        <div className="rounded-xl border border-slate-800 bg-slate-800/40 p-5">
-          <h2 className="mb-3 font-semibold text-white">Información que compartió el dueño</h2>
-          <dl className="grid gap-3 text-sm sm:grid-cols-2">
-            {cert.ownerInfo.purchaseDate && <div><dt className="text-slate-500">Fecha de compra</dt><dd className="text-white">{formatearFecha(cert.ownerInfo.purchaseDate)}</dd></div>}
-            {cert.ownerInfo.accessories && <div><dt className="text-slate-500">Accesorios</dt><dd className="text-white">{cert.ownerInfo.accessories}</dd></div>}
-            {cert.ownerInfo.description && <div className="sm:col-span-2"><dt className="text-slate-500">Descripción</dt><dd className="text-white">{cert.ownerInfo.description}</dd></div>}
+        <div className={card}>
+          <h2 className="mb-3 font-semibold text-gray-800 dark:text-gray-100">Información que compartió el dueño</h2>
+          <dl className="grid gap-3 sm:grid-cols-2">
+            {cert.ownerInfo.purchaseDate && <div><dt className={dt}>Fecha de compra</dt><dd className={dd}>{formatearFecha(cert.ownerInfo.purchaseDate)}</dd></div>}
+            {cert.ownerInfo.accessories && <div><dt className={dt}>Accesorios</dt><dd className={dd}>{cert.ownerInfo.accessories}</dd></div>}
+            {cert.ownerInfo.description && <div className="sm:col-span-2"><dt className={dt}>Descripción</dt><dd className={dd}>{cert.ownerInfo.description}</dd></div>}
           </dl>
           {cert.ownerInfo.photoUrls.length > 0 && (
             <div className="mt-4 grid grid-cols-3 gap-2">
               {cert.ownerInfo.photoUrls.map((url) => (
-                <img key={url} src={publicFileUrl(url)} alt="Foto del equipo" className="aspect-square w-full rounded-lg border border-slate-700 object-cover" />
+                <img key={url} src={publicFileUrl(url)} alt="Foto del equipo" className="aspect-square w-full rounded-lg object-cover" />
               ))}
             </div>
           )}
         </div>
       )}
 
-      <p className="text-xs leading-relaxed text-slate-500">{cert.disclaimer}</p>
-
+      <p className="text-xs leading-relaxed text-gray-400 dark:text-gray-500">{cert.disclaimer}</p>
     </div>
   )
 }

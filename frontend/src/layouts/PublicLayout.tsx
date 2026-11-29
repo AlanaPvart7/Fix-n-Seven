@@ -1,14 +1,18 @@
 import { Link, Outlet } from 'react-router-dom'
+import { ThemeToggle } from '../shared/components/ThemeToggle'
 import { Brand } from './Brand'
 
-// Cascaron de las paginas publicas (verificacion por QR, reportes)
+// Paginas publicas (verificacion por QR, reportes)
 export function PublicLayout() {
   return (
-    <div className="min-h-screen bg-slate-950">
-      <header className="border-b border-slate-800 bg-slate-950/80 px-5 py-4">
-        <div className="mx-auto flex max-w-3xl items-center justify-between">
-          <Link to="/"><Brand size="sm" /></Link>
-          <Link to="/login" className="text-sm text-slate-400 hover:text-white">Soy del taller</Link>
+    <div className="min-h-[100dvh] bg-gray-100 dark:bg-gray-900">
+      <header className="bg-white shadow-xs dark:bg-gray-800">
+        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5">
+          <Link to="/"><Brand /></Link>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <Link to="/login" className="text-sm font-medium text-violet-500 hover:text-violet-600">Soy del taller</Link>
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-3xl px-5 py-8">

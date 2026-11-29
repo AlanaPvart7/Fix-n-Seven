@@ -1,9 +1,18 @@
-export function Brand({ size = 'md' }: { size?: 'sm' | 'md' }) {
-  const box = size === 'sm' ? 'h-7 w-7 text-xs' : 'h-9 w-9 text-sm'
+// Logo de Fix n' Seven: llave + el 7, en el violeta de la plantilla
+export function BrandLogo({ size = 32 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="8" className="fill-violet-500" />
+      <path d="M9 9h14l-7 15h-3.6l6-12H9z" className="fill-white" />
+    </svg>
+  )
+}
+
+export function Brand({ showName = true }: { showName?: boolean }) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className={`${box} flex items-center justify-center rounded-lg bg-teal-600 font-black text-white shadow`}>F7</div>
-      <span className={`${size === 'sm' ? 'text-lg' : 'text-xl'} font-bold tracking-tight text-white`}>Fix n' Seven</span>
+      <BrandLogo />
+      {showName && <span className="text-lg font-bold text-gray-800 dark:text-gray-100">Fix n' Seven</span>}
     </div>
   )
 }

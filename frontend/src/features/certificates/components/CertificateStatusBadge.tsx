@@ -1,8 +1,8 @@
 import { Badge, type BadgeTone } from '../../../shared/components/Badge'
 import type { CertificateGrade, CertificateStatus } from '../types/certificate.types'
 
-const statusTone: Record<CertificateStatus, BadgeTone> = { Vigente: 'green', Vencido: 'amber', Revocado: 'red' }
-const gradeTone: Record<CertificateGrade, BadgeTone> = { Excelente: 'teal', Bueno: 'blue', Regular: 'amber', Reprobado: 'red' }
+const statusTone: Record<CertificateStatus, BadgeTone> = { Vigente: 'green', Vencido: 'yellow', Revocado: 'red' }
+const gradeTone: Record<CertificateGrade, BadgeTone> = { Excelente: 'violet', Bueno: 'sky', Regular: 'yellow', Reprobado: 'red' }
 
 export function CertificateStatusBadge({ status }: { status: CertificateStatus }) {
   return <Badge tone={statusTone[status]}>{status}</Badge>

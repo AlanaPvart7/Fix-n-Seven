@@ -8,16 +8,16 @@ interface FormFieldProps {
   children: ReactNode
 }
 
-// Etiqueta + control + mensaje de Zod en vivo (ambar), igual que en la clase 16
+// Etiqueta + control + mensaje de Zod en vivo, igual que en la clase 16
 export function FormField({ label, htmlFor, error, hint, children }: FormFieldProps) {
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={htmlFor} className="text-sm font-medium text-slate-300">{label}</label>
+    <div>
+      <label htmlFor={htmlFor} className="mb-1 block text-sm font-medium text-gray-800 dark:text-gray-100">{label}</label>
       {children}
       {error ? (
-        <p className="text-xs font-medium text-amber-400">⚡ {error}</p>
+        <p className="mt-1 text-xs font-medium text-yellow-600 dark:text-yellow-500">⚡ {error}</p>
       ) : hint ? (
-        <p className="text-xs text-slate-500">{hint}</p>
+        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{hint}</p>
       ) : null}
     </div>
   )

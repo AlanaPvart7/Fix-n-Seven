@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../auth/context/useAuth'
 import { Brand } from '../../../layouts/Brand'
+import { ThemeToggle } from '../../../shared/components/ThemeToggle'
 import { inputClass } from '../../../shared/utils/styles'
 
 // Portada publica: entrar como taller, registrar empresa o verificar un certificado
@@ -19,40 +20,48 @@ export function LandingView() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950">
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
+    <div className="min-h-[100dvh] bg-gray-100 dark:bg-gray-900">
+      <header className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <Brand />
-        <Link to="/login" className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-200 hover:bg-slate-800">Iniciar sesión</Link>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <Link to="/login" className="btn border-gray-200 bg-white text-gray-800 hover:border-gray-300 dark:border-gray-700/60 dark:bg-gray-800 dark:text-gray-300">
+            Iniciar sesión
+          </Link>
+        </div>
       </header>
 
-      <section className="mx-auto max-w-5xl px-5 pb-16 pt-10 md:pt-20">
-        <h1 className="max-w-3xl text-4xl font-black leading-tight text-white md:text-5xl">
-          El cuaderno del taller, <span className="text-teal-400">en la nube</span>.
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg text-slate-400">
-          Clientes, equipos, órdenes de servicio y certificados de calidad verificables con QR, para talleres y distribuidores de equipos electrónicos.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/registro" className="rounded-lg bg-teal-600 px-5 py-3 font-medium text-white hover:bg-teal-500">Registrar mi empresa</Link>
-          <Link to="/login" className="rounded-lg bg-slate-800 px-5 py-3 font-medium text-slate-100 hover:bg-slate-700">Ya tengo cuenta</Link>
+      <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-10 md:grid-cols-2 md:pt-20">
+        <div>
+          <span className="inline-flex rounded-full bg-violet-500/20 px-3 py-1 text-xs font-medium text-violet-700 dark:text-violet-400">
+            Para talleres y distribuidores de equipos electrónicos
+          </span>
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-gray-800 md:text-5xl dark:text-gray-100">
+            El cuaderno del taller, <span className="text-violet-500">en la nube</span>.
+          </h1>
+          <p className="mt-5 text-lg">
+            Clientes, equipos, órdenes de servicio y certificados de calidad verificables con QR.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/registro" className="btn-lg bg-violet-500 text-white hover:bg-violet-600">Registrar mi empresa</Link>
+            <Link to="/login" className="btn-lg bg-gray-900 text-gray-100 hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-800 dark:hover:bg-white">
+              Ya tengo cuenta
+            </Link>
+          </div>
         </div>
 
-        <form onSubmit={verificar} className="mt-14 max-w-xl rounded-2xl border border-slate-800 bg-slate-900 p-6">
-          <h2 className="font-semibold text-white">🔎 Verificar un certificado</h2>
-          <p className="mt-1 text-sm text-slate-400">Escriba el código del QR para ver el estado del equipo antes de comprarlo.</p>
+        <form onSubmit={verificar} className="self-center rounded-xl bg-white p-6 shadow-xs dark:bg-gray-800">
+          <h2 className="font-semibold text-gray-800 dark:text-gray-100">🔎 Verificar un certificado</h2>
+          <p className="mt-1 text-sm">Escriba el código del QR para ver el estado del equipo antes de comprarlo.</p>
           <div className="mt-4 flex gap-2">
-            <input
-              value={codigo}
-              onChange={(e) => setCodigo(e.target.value)}
-              placeholder="Ej. 5NH2W7X3R4"
-              maxLength={20}
-              className={`${inputClass()} font-mono uppercase`}
-              aria-label="Código de verificación"
-            />
-            <button type="submit" disabled={!codigo.trim()} className="cursor-pointer rounded-lg bg-teal-600 px-4 text-sm font-medium text-white hover:bg-teal-500 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-500">
+            <input value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="Ej. 5NH2W7X3R4" maxLength={20}
+              className={`${inputClass()} font-mono uppercase`} aria-label="Código de verificación" />
+            <button type="submit" disabled={!codigo.trim()}
+              className="btn bg-violet-500 text-white hover:bg-violet-600 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400 dark:disabled:bg-gray-700 dark:disabled:text-gray-500">
               Verificar
             </button>
           </div>
+          <p className="mt-3 text-xs text-gray-400 dark:text-gray-500">No necesita cuenta. Nunca se muestran datos del dueño.</p>
         </form>
       </section>
     </div>

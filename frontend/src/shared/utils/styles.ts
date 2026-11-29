@@ -1,7 +1,12 @@
-// Clases de input/select/textarea del Design System, segun haya error o no
-export const inputClass = (hasError?: boolean) =>
-  `w-full rounded-lg border bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition-colors focus:outline-none disabled:opacity-60 ${
-    hasError ? 'border-amber-500 focus:border-amber-400' : 'border-slate-700 focus:border-teal-500'
-  }`
+// Clases del Design System (patrones de Mosaic), en un solo lugar
 
-export const cardClass = 'rounded-xl border border-slate-800 bg-slate-800/60 p-5'
+export const inputClass = (hasError?: boolean) =>
+  `form-input w-full ${hasError ? 'border-yellow-500! hover:border-yellow-500! focus:border-yellow-500!' : ''}`
+
+export const selectClass = (hasError?: boolean) =>
+  `form-select w-full ${hasError ? 'border-yellow-500! hover:border-yellow-500! focus:border-yellow-500!' : ''}`
+
+export const cardClass = 'bg-white dark:bg-gray-800 shadow-xs rounded-xl'
+
+export const tableHeadClass =
+  'text-xs font-semibold uppercase text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-900/20 border-t border-b border-gray-100 dark:border-gray-700/60'
