@@ -1,0 +1,73 @@
+# ============================================================
+# Fix n' Seven · Sistema completo en local con UN solo comando:
+#
+#     docker compose up --build
+#
+#   Web (React + Nginx) ... http://localhost:8080
+#   API (.NET)  ........... http://localhost:5093   (Scalar: /scalar/v1)
+#   PostgreSQL  ........... localhost:5433          (para DBeaver)
+#
+# Los 3 servicios hablan por la red privada "fixnseven-net".
+# Las claves tienen valores de desarrollo por defecto; para cambiarlas
+# copie example.env como .env en esta carpeta.
+# ============================================================
+name: fixnseven-stack
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: fixnseven-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-fixnseven}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fixnseven-dev}
+      POSTGRES_DB: ${POSTGRES_DB:-FixnSevenDB}
+    ports:
+      - "5433:5432"            # 5433 en su PC para no chocar con el Postgres de infra/
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:               # la API espera a que la base acepte conexiones
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [fixnseven-net]
+
+  api:
+    build:
+      context: ./backend
+    container_name: fixnseven-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development          # habilita Scalar en /scalar/v1
+      ConnectionStrings__PostgresConnection: "Host=db;Port=5432;Database=${POSTGRES_DB:-FixnSevenDB};Username=${POSTGRES_USER:-fixnseven};Password=${POSTGRES_PASSWORD:-fixnseven-dev}"
+      Jwt__Key: ${JWT_KEY:-solo-para-desarrollo-local-cambiar-en-produccion-123456}
+      Jwt__Issuer: FixnSeven
+      Database__MigrateOnStartup: "true"           # crea/actualiza las tablas al arrancar
+      App__PublicVerifyUrl: http://localhost:8080/verificar   # URL que va dentro del QR del PDF
+      CORS_ALLOWED_ORIGINS: http://localhost:8080,http://localhost:5173
+    ports:
+      - "5093:8080"
+    volumes:
+      - storage:/app/storage   # archivos subidos (no se pierden al recrear el contenedor)
+    networks: [fixnseven-net]
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api   # Nginx reenvia /api a http://api:8080
+    container_name: fixnseven-web
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+    networks: [fixnseven-net]
+
+volumes:
+  pgdata:
+  storage:
+
+networks:
+  fixnseven-net:

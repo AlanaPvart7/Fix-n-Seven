@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/.env
+**/storage/
+**/test-files/
+**/*.http
+**/.idea/
+**/.vs/
+**/.vscode/
+**/*.user

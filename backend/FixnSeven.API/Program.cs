@@ -6,10 +6,13 @@ using FixnSeven.API.Middleware;
 using FixnSeven.API.Security;
 using FixnSeven.Application.Common.Interfaces;
 using FixnSeven.Infrastructure;
+using FixnSeven.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using FixnSeven.Application;
 
-Env.Load();   // lee FixnSeven.API/.env
+// En local lee FixnSeven.API/.env; en Docker/Render no hay .env: las variables vienen del contenedor
+try { Env.Load(); } catch (FileNotFoundException) { /* sin .env: se usan las variables del entorno */ }
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -66,6 +69,28 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+// Docker: aplica las migraciones pendientes al arrancar (Database__MigrateOnStartup=true en el compose).
+// Reintenta unos segundos por si PostgreSQL todavia esta iniciando.
+if (app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
+{
+    for (var intento = 1; ; intento++)
+    {
+        try
+        {
+            using var scope = app.Services.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<FixnSevenDbContext>();
+            await db.Database.MigrateAsync();
+            app.Logger.LogInformation("Migraciones aplicadas.");
+            break;
+        }
+        catch (Exception ex) when (intento < 10)
+        {
+            app.Logger.LogWarning("La base de datos no responde (intento {Intento}/10): {Mensaje}", intento, ex.Message);
+            await Task.Delay(TimeSpan.FromSeconds(3));
+        }
+    }
+}
 
 app.UseMiddleware<ExceptionMiddleware>();   // primero: atrapa los errores de todo lo que sigue
 
