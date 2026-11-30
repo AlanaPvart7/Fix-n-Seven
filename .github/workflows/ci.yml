@@ -1,0 +1,58 @@
+# Integracion continua: en cada push o pull request a main se compila y se revisa todo.
+# Render y Vercel despliegan solos desde main; en Render se configura
+# "Auto-Deploy: After CI Checks Pass" para que una version rota NO llegue a produccion.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: API (.NET) - compilar
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: backend/global.json
+      - run: dotnet restore FixnSeven.API/FixnSeven.API.csproj
+      - run: dotnet build FixnSeven.API/FixnSeven.API.csproj -c Release --no-restore
+
+  frontend:
+    name: Web (React) - lint y build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build          # tsc -b (tipos) + vite build
+        env:
+          VITE_API_BASE_URL: https://ci.invalid/api
+
+  docker:
+    name: Imagenes Docker
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]   # si algo de arriba falla, no se construyen las imagenes
+    steps:
+      - uses: actions/checkout@v4
+      - name: Imagen de la API (multi-stage, Alpine)
+        run: docker build -t fixnseven-api ./backend
+      - name: Imagen del frontend (multi-stage, Nginx)
+        run: docker build -t fixnseven-web ./frontend

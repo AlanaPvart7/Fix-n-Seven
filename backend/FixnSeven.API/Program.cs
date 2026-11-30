@@ -105,4 +105,8 @@ app.UseAuthentication();   // 1. quien eres (lee el token)
 app.UseAuthorization();    // 2. que puedes hacer (roles)
 
 app.MapControllers();
+
+// Health check para Render (y para verificar el despliegue): no toca la base de datos
+app.MapGet("/health", () => Results.Ok(new { status = "ok", time = DateTime.UtcNow })).AllowAnonymous();
+
 app.Run();
