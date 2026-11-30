@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import L from 'leaflet'
 import { MapContainer, Marker, Popup, TileLayer, useMap } from 'react-leaflet'
 import { Link } from 'react-router-dom'
+import { direccionCompleta } from '../api/workshopsApi'
 import type { PublicWorkshopResponseDto } from '../types/workshop.types'
 import { DEFAULT_CENTER, pinIcon, TILE_ATTRIBUTION, TILE_URL } from './mapConfig'
 
@@ -51,7 +52,7 @@ export function WorkshopsMap({ workshops, selectedId, onSelect, className = 'h-8
             eventHandlers={{ click: () => onSelect?.(w.id) }}>
             <Popup>
               <strong>{w.name}</strong><br />
-              {w.address}, {w.city}<br />
+              {direccionCompleta(w.address, w.city)}<br />
               <Link to={`/talleres/${w.id}`}>Ver taller →</Link>
             </Popup>
           </Marker>

@@ -37,3 +37,7 @@ export const whatsAppUrl = (numero: string, mensaje?: string) => {
 
 export const directionsUrl = (lat: number, lng: number) =>
   `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
+
+// "Col. Kennedy, Tegucigalpa" + ciudad: no repetir la ciudad si ya viene en la direccion
+export const direccionCompleta = (address: string, city: string) =>
+  address.toLowerCase().includes(city.trim().toLowerCase()) ? address : `${address}, ${city}`

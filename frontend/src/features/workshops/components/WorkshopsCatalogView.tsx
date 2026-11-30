@@ -6,7 +6,7 @@ import { useDebouncedValue } from '../../../shared/hooks/useDebouncedValue'
 import { useFetch } from '../../../shared/hooks/useFetch'
 import { cardClass, inputClass, selectClass } from '../../../shared/utils/styles'
 import { getEnterpriseTypesAsync } from '../../auth/api/authApi'
-import { getWorkshopCitiesAsync, getWorkshopsAsync, whatsAppUrl } from '../api/workshopsApi'
+import { direccionCompleta, getWorkshopCitiesAsync, getWorkshopsAsync, whatsAppUrl } from '../api/workshopsApi'
 import { WorkshopsMap } from './WorkshopsMap'
 
 // Catalogo publico: talleres que activaron su perfil, con mapa y filtros (sin cuenta)
@@ -78,7 +78,7 @@ export function WorkshopsCatalogView() {
                     </span>
                   )}
                 </div>
-                <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">📍 {w.address}, {w.city}</p>
+                <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">📍 {direccionCompleta(w.address, w.city)}</p>
                 {w.openingHours && <p className="text-sm text-gray-500 dark:text-gray-400">🕒 {w.openingHours}</p>}
                 {w.description && <p className="mt-2 line-clamp-2 text-sm text-gray-600 dark:text-gray-400">{w.description}</p>}
                 <div className="mt-3 flex flex-wrap gap-2">

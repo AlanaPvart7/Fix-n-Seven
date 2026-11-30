@@ -1,6 +1,7 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Button } from '../../../shared/components/Button'
+import { DataItem } from '../../../shared/components/DataItem'
 import { ErrorState, LoadingState, ServerErrorBanner, SuccessBanner } from '../../../shared/components/Feedback'
 import { Modal } from '../../../shared/components/Modal'
 import { extraerMensajeErrorBackend } from '../../../shared/api/errors'
@@ -13,15 +14,6 @@ import { downloadAttachmentAsync, getReportAsync, reviewReportAsync } from '../a
 import { REPORT_REASON_LABELS, type AttachmentResponseDto } from '../types/report.types'
 import { ReportStatusBadge } from './ReportStatusBadge'
 import { ResolveReportForm } from './ResolveReportForm'
-
-function Dato({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div>
-      <dt className="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500">{label}</dt>
-      <dd className="mt-1 whitespace-pre-line text-sm text-gray-800 dark:text-gray-100">{children}</dd>
-    </div>
-  )
-}
 
 const tamano = (bytes: number) =>
   bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`
@@ -130,8 +122,8 @@ export function ReportDetailView() {
             <section className={`${cardClass} border-l-4 p-5 ${r.status === 'Aceptado' ? 'border-green-500' : 'border-gray-400'}`}>
               <h2 className="mb-4 font-semibold text-gray-800 dark:text-gray-100">Decisión</h2>
               <dl className="space-y-3">
-                <Dato label="Explicación">{r.resolution ?? '—'}</Dato>
-                <Dato label="Resuelto por">{r.resolvedByName ?? '—'} · {formatearFechaHora(r.resolvedAt)}</Dato>
+                <DataItem label="Explicación">{r.resolution ?? '—'}</DataItem>
+                <DataItem label="Resuelto por">{r.resolvedByName ?? '—'} · {formatearFechaHora(r.resolvedAt)}</DataItem>
               </dl>
             </section>
           )}
@@ -141,9 +133,9 @@ export function ReportDetailView() {
           <section className={`${cardClass} p-5`}>
             <h2 className="mb-4 font-semibold text-gray-800 dark:text-gray-100">Quién reporta</h2>
             <dl className="space-y-3">
-              <Dato label="Nombre">{r.reporterName} <span className="text-xs text-gray-400">({r.reporterType})</span></Dato>
-              <Dato label="Correo"><a href={`mailto:${r.reporterEmail}`} className={textLinkClass}>{r.reporterEmail}</a></Dato>
-              {r.reporterPhone && <Dato label="Teléfono">{r.reporterPhone}</Dato>}
+              <DataItem label="Nombre">{r.reporterName} <span className="text-xs text-gray-400">({r.reporterType})</span></DataItem>
+              <DataItem label="Correo"><a href={`mailto:${r.reporterEmail}`} className={textLinkClass}>{r.reporterEmail}</a></DataItem>
+              {r.reporterPhone && <DataItem label="Teléfono">{r.reporterPhone}</DataItem>}
             </dl>
           </section>
 
@@ -154,9 +146,9 @@ export function ReportDetailView() {
               <CertificateStatusBadge status={c.status} />
             </div>
             <dl className="space-y-3">
-              <Dato label="Código"><span className="font-mono">{c.verificationCode}</span></Dato>
-              <Dato label="Técnico">{c.technicianName}</Dato>
-              <Dato label="Emitido">{formatearFecha(c.issuedAt)}</Dato>
+              <DataItem label="Código"><span className="font-mono">{c.verificationCode}</span></DataItem>
+              <DataItem label="Técnico">{c.technicianName}</DataItem>
+              <DataItem label="Emitido">{formatearFecha(c.issuedAt)}</DataItem>
             </dl>
             <div className="mt-4 flex flex-wrap gap-2">
               <a href={`/verificar/${c.verificationCode}`} target="_blank" rel="noreferrer" className={linkButtonSecondaryClass}>QR ↗</a>

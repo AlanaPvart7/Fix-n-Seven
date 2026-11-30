@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ErrorState, LoadingState } from '../../../shared/components/Feedback'
 import { useFetch } from '../../../shared/hooks/useFetch'
 import { cardClass, textLinkClass } from '../../../shared/utils/styles'
-import { directionsUrl, getWorkshopAsync, whatsAppUrl } from '../api/workshopsApi'
+import { direccionCompleta, directionsUrl, getWorkshopAsync, whatsAppUrl } from '../api/workshopsApi'
 import { WorkshopsMap } from './WorkshopsMap'
 
 export function WorkshopDetailView() {
@@ -46,7 +46,7 @@ export function WorkshopDetailView() {
 
       <div className="grid gap-6 md:grid-cols-[1fr_1.3fr]">
         <div className={`${cardClass} space-y-4 p-5`}>
-          <div><p className={dt}>Dirección</p><p className="mt-1 text-gray-800 dark:text-gray-100">{w.address}, {w.city}</p></div>
+          <div><p className={dt}>Dirección</p><p className="mt-1 text-gray-800 dark:text-gray-100">{direccionCompleta(w.address, w.city)}</p></div>
           <div><p className={dt}>Teléfono</p><p className="mt-1 text-gray-800 dark:text-gray-100">{w.phone}</p></div>
           {w.openingHours && <div><p className={dt}>Horario</p><p className="mt-1 text-gray-800 dark:text-gray-100">{w.openingHours}</p></div>}
           <div>

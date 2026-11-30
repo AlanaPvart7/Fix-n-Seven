@@ -1,6 +1,7 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Button } from '../../../shared/components/Button'
+import { DataItem } from '../../../shared/components/DataItem'
 import { ErrorState, LoadingState, SuccessBanner } from '../../../shared/components/Feedback'
 import { Modal } from '../../../shared/components/Modal'
 import { PageHeader } from '../../../shared/components/PageHeader'
@@ -15,15 +16,6 @@ import { OrderStatusBadge } from '../../orders/components/OrderStatusBadge'
 import { ReminderForm } from '../../reminders/components/ReminderForm'
 import { getCategoriesAsync, getEquipmentCertificatesAsync, getEquipmentDetailAsync } from '../api/equipmentApi'
 import { EquipmentForm } from './EquipmentForm'
-
-function Dato({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div>
-      <dt className="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500">{label}</dt>
-      <dd className="mt-1 text-sm text-gray-800 dark:text-gray-100">{children}</dd>
-    </div>
-  )
-}
 
 // HU-07: ficha del equipo con su historial de ordenes y certificados
 export function EquipmentDetailView() {
@@ -76,10 +68,10 @@ export function EquipmentDetailView() {
         <section className={`${cardClass} p-5`}>
           <h2 className="mb-4 font-semibold text-gray-800 dark:text-gray-100">Datos del equipo</h2>
           <dl className="grid grid-cols-2 gap-4">
-            <Dato label="Dueño">{eq.customerName ?? 'Del taller'}</Dato>
-            <Dato label="Categoría">{eq.categoryName}</Dato>
-            <Dato label={eq.identifierLabel}><span className="font-mono">{eq.identifier}</span></Dato>
-            <Dato label="Uso actual">{eq.currentUsage !== null ? `${eq.currentUsage} h` : '—'}</Dato>
+            <DataItem label="Dueño">{eq.customerName ?? 'Del taller'}</DataItem>
+            <DataItem label="Categoría">{eq.categoryName}</DataItem>
+            <DataItem label={eq.identifierLabel}><span className="font-mono">{eq.identifier}</span></DataItem>
+            <DataItem label="Uso actual">{eq.currentUsage !== null ? `${eq.currentUsage} h` : '—'}</DataItem>
           </dl>
           {puedeEditar && eq.customerId && (
             <Link to={`/app/equipos?cliente=${eq.customerId}&nombre=${encodeURIComponent(eq.customerName ?? '')}`}
@@ -103,10 +95,10 @@ export function EquipmentDetailView() {
                 <CertificateStatusBadge status={cert.status} />
               </div>
               <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                <Dato label="Código"><span className="font-mono">{cert.verificationCode}</span></Dato>
-                <Dato label="Técnico">{cert.technicianName}</Dato>
-                <Dato label="Emitido">{formatearFecha(cert.issuedAt)}</Dato>
-                <Dato label="Vence">{formatearFecha(cert.expiresAt)}</Dato>
+                <DataItem label="Código"><span className="font-mono">{cert.verificationCode}</span></DataItem>
+                <DataItem label="Técnico">{cert.technicianName}</DataItem>
+                <DataItem label="Emitido">{formatearFecha(cert.issuedAt)}</DataItem>
+                <DataItem label="Vence">{formatearFecha(cert.expiresAt)}</DataItem>
               </dl>
               {cert.publicSummary && <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">{cert.publicSummary}</p>}
               <div className="mt-5 flex flex-wrap gap-2">
