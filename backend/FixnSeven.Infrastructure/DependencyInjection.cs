@@ -1,3 +1,4 @@
+using FixnSeven.Application.Features.Workshops;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using FixnSeven.Application.Common.Interfaces;
@@ -44,6 +45,7 @@ public static class DependencyInjection
         services.AddScoped<IIncomeRepository, IncomeRepository>();
         services.AddScoped<IReportRepository, ReportRepository>();
         services.AddScoped<ICustomerAccountRepository, CustomerAccountRepository>();
+        services.AddScoped<IWorkshopRepository, WorkshopRepository>();
 
         // Archivos de prueba de los reportes: carpeta privada (no se sirve por URL)
         services.AddSingleton<IFileStorage>(new LocalFileStorage(storagePath));

@@ -48,6 +48,9 @@ export function LandingView() {
               Ya tengo cuenta
             </Link>
           </div>
+          <Link to="/talleres" className="mt-4 inline-block text-sm font-medium text-violet-500 hover:text-violet-600">
+            🗺️ Buscar un taller cerca de mí →
+          </Link>
         </div>
 
         <form onSubmit={verificar} className="self-center rounded-xl bg-white p-6 shadow-xs dark:bg-gray-800">
@@ -64,6 +67,9 @@ export function LandingView() {
           <p className="mt-3 text-xs text-gray-400 dark:text-gray-500">No necesita cuenta. Nunca se muestran datos del dueño.</p>
           <Link to="/seguimiento" className="mt-2 inline-block text-xs font-medium text-violet-500 hover:text-violet-600">
             ¿Reportó un certificado? Consulte el seguimiento →
+          </Link>
+          <Link to="/cuenta/login" className="mt-1 block text-xs font-medium text-violet-500 hover:text-violet-600">
+            ¿Compró un equipo certificado? Entre a su cuenta →
           </Link>
         </form>
       </section>

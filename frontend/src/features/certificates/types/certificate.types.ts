@@ -46,6 +46,7 @@ export interface PublicCertificateResponseDto {
   publicSummary: string | null
   ownerInfo: PublicOwnerInfoResponseDto | null
   disclaimer: string
+  workshopId: string | null   // solo si el taller aparece en el catalogo publico
 }
 
 export interface IssueCertificateRequestDto {

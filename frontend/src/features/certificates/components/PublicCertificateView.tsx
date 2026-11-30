@@ -54,7 +54,11 @@ export function PublicCertificateView() {
       </div>
 
       <dl className={`${card} grid gap-4 sm:grid-cols-2`}>
-        <div><dt className={dt}>Inspeccionado por</dt><dd className={dd}>{cert.workshopName}</dd></div>
+        <div><dt className={dt}>Inspeccionado por</dt><dd className={dd}>
+          {cert.workshopId
+            ? <Link to={`/talleres/${cert.workshopId}`} className="text-violet-600 hover:text-violet-700 dark:text-violet-400">{cert.workshopName} →</Link>
+            : cert.workshopName}
+        </dd></div>
         <div><dt className={dt}>Técnico</dt><dd className={dd}>{cert.technicianName}</dd></div>
         <div><dt className={dt}>Emitido</dt><dd className={dd}>{formatearFecha(cert.issuedAt)}</dd></div>
         <div><dt className={dt}>Vence</dt><dd className={dd}>{formatearFecha(cert.expiresAt)}</dd></div>

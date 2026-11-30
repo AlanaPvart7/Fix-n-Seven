@@ -67,6 +67,9 @@ export function LoginView() {
       <p className="border-t border-gray-100 pt-5 text-sm text-gray-500 dark:border-gray-700/60 dark:text-gray-400">
         ¿Su taller aún no tiene cuenta?{' '}
         <Link to="/registro" className="font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400">Registrar empresa</Link>
+        <br />
+        ¿Compró un equipo certificado?{' '}
+        <Link to="/cuenta/login" className="font-medium text-violet-500 hover:text-violet-600 dark:hover:text-violet-400">Entrar a mi cuenta</Link>
       </p>
     </form>
   )

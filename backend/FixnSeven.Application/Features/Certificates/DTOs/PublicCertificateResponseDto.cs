@@ -17,5 +17,6 @@ public record PublicCertificateResponseDto(
     DateTime? RevokedAt,
     string? PublicSummary,
     PublicOwnerInfoResponseDto? OwnerInfo,   // Fase 2 (cuenta del comprador)
-    string Disclaimer
+    string Disclaimer,
+    Guid? WorkshopId = null   // solo si el taller aparece en el catalogo publico
 );

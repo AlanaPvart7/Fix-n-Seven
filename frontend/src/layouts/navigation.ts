@@ -30,8 +30,10 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     title: 'Administración',
     items: [
+      { to: '/app/ingresos', label: 'Ingresos', icon: 'income', roles: ['Admin'] },
       { to: '/app/empleados', label: 'Equipo de trabajo', icon: 'team', roles: ['Admin'] },
-      { to: '/app/categorias', label: 'Categorías', icon: 'settings', roles: ['Admin'] },
+      { to: '/app/categorias', label: 'Categorías', icon: 'equipment', roles: ['Admin'] },
+      { to: '/app/empresa', label: 'Mi empresa', icon: 'settings', roles: ['Admin'] },
     ],
   },
 ]

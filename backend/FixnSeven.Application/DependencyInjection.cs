@@ -1,3 +1,4 @@
+using FixnSeven.Application.Features.Workshops;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using FixnSeven.Application.Features.Auth;
@@ -32,6 +33,7 @@ public static class DependencyInjection
         services.AddScoped<IncomeService>();
         services.AddScoped<ReportService>();
         services.AddScoped<CustomerAccountService>();
+        services.AddScoped<WorkshopService>();
         return services;
     }
 }

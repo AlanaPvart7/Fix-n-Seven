@@ -5,6 +5,9 @@ import { RegisterEnterpriseView } from '../features/auth/components/RegisterEnte
 import { LandingView } from '../features/landing/components/LandingView'
 import { AppLayout } from '../layouts/AppLayout'
 import { AuthLayout } from '../layouts/AuthLayout'
+import { CustomerLayout } from '../layouts/CustomerLayout'
+import { CustomerLoginView } from '../features/auth/components/CustomerLoginView'
+import { CustomerRegisterView } from '../features/auth/components/CustomerRegisterView'
 import { PublicLayout } from '../layouts/PublicLayout'
 import { NotFoundView, RouteErrorView } from '../shared/components/StatusViews'
 
@@ -22,6 +25,23 @@ export const router = createBrowserRouter([
         children: [
           { path: '/login', element: <LoginView /> },
           { path: '/registro', element: <RegisterEnterpriseView /> },
+          { path: '/cuenta/login', element: <CustomerLoginView /> },
+          { path: '/cuenta/registro', element: <CustomerRegisterView /> },
+        ],
+      },
+
+      // Publico: catalogo de talleres con mapa (pagina ancha)
+      {
+        element: <PublicLayout wide />,
+        children: [
+          {
+            path: '/talleres',
+            lazy: async () => ({ Component: (await import('../features/workshops/components/WorkshopsCatalogView')).WorkshopsCatalogView }),
+          },
+          {
+            path: '/talleres/:id',
+            lazy: async () => ({ Component: (await import('../features/workshops/components/WorkshopDetailView')).WorkshopDetailView }),
+          },
         ],
       },
 
@@ -110,6 +130,14 @@ export const router = createBrowserRouter([
                     lazy: async () => ({ Component: (await import('../features/reports/components/ReportsView')).ReportsView }),
                   },
                   {
+                    path: 'ingresos',
+                    lazy: async () => ({ Component: (await import('../features/income/components/IncomeView')).IncomeView }),
+                  },
+                  {
+                    path: 'empresa',
+                    lazy: async () => ({ Component: (await import('../features/settings/components/EnterpriseView')).EnterpriseView }),
+                  },
+                  {
                     path: 'empleados',
                     lazy: async () => ({ Component: (await import('../features/employees/components/EmployeesView')).EmployeesView }),
                   },
@@ -118,6 +146,28 @@ export const router = createBrowserRouter([
                     lazy: async () => ({ Component: (await import('../features/equipment/components/CategoriesView')).CategoriesView }),
                   },
                 ],
+              },
+              { path: '*', element: <NotFoundView /> },
+            ],
+          },
+        ],
+      },
+
+      // Privado: comprador (cuenta global, sin taller)
+      {
+        element: <ProtectedRoute roles={['Customer']} loginPath="/cuenta/login" />,
+        children: [
+          {
+            path: '/mi-cuenta',
+            element: <CustomerLayout />,
+            children: [
+              {
+                index: true,
+                lazy: async () => ({ Component: (await import('../features/customer-account/components/MyDevicesView')).MyDevicesView }),
+              },
+              {
+                path: 'equipos/:id',
+                lazy: async () => ({ Component: (await import('../features/customer-account/components/MyDeviceDetailView')).MyDeviceDetailView }),
               },
               { path: '*', element: <NotFoundView /> },
             ],

@@ -92,7 +92,7 @@ public class CertificateRepository : ICertificateRepository
             select new
             {
                 c.VerificationCode, c.Grade, c.Score, c.Status, c.IssuedAt, c.ExpiresAt, c.RevokedAt, c.PublicSummary,
-                WorkshopName = en.Name, TechnicianName = t.FullName,
+                WorkshopName = en.Name, WorkshopId = en.IsListed ? (Guid?)en.Id : null, TechnicianName = t.FullName,
                 EquipmentType = cat.Name, q.Brand, q.Model, q.Identifier, EquipmentId = q.Id
             }).AsNoTracking().FirstOrDefaultAsync();
 
@@ -119,6 +119,6 @@ public class CertificateRepository : ICertificateRepository
             row.VerificationCode, row.WorkshopName, row.TechnicianName, row.EquipmentType,
             row.Brand, row.Model, CertificateMapper.Mask(row.Identifier),
             row.Grade, row.Score, status, row.IssuedAt, row.ExpiresAt, row.RevokedAt,
-            row.PublicSummary, ownerInfo, CertificateMapper.Disclaimer);
+            row.PublicSummary, ownerInfo, CertificateMapper.Disclaimer, row.WorkshopId);
     }
 }

@@ -11,6 +11,26 @@ public class EnterpriseConfiguration : IEntityTypeConfiguration<Enterprise>
         e.Property(x => x.Id).ValueGeneratedNever();
         e.Property(x => x.Name).HasMaxLength(120).IsRequired();
         e.Property(x => x.LogoUrl).HasMaxLength(500);
+
+        // Perfil publico (catalogo de talleres)
+        e.Property(x => x.Description).HasMaxLength(500);
+        e.Property(x => x.City).HasMaxLength(80);
+        e.Property(x => x.Address).HasMaxLength(200);
+        e.Property(x => x.Phone).HasMaxLength(20);
+        e.Property(x => x.WhatsApp).HasMaxLength(20);
+        e.Property(x => x.OpeningHours).HasMaxLength(120);
+        e.HasIndex(x => new { x.IsListed, x.City });
+        e.ToTable(t =>
+        {
+            t.HasCheckConstraint("CK_Enterprises_Latitude", "\"Latitude\" IS NULL OR \"Latitude\" BETWEEN -90 AND 90");
+            t.HasCheckConstraint("CK_Enterprises_Longitude", "\"Longitude\" IS NULL OR \"Longitude\" BETWEEN -180 AND 180");
+            // Las coordenadas van juntas: las dos o ninguna
+            t.HasCheckConstraint("CK_Enterprises_Coordinates", "(\"Latitude\" IS NULL) = (\"Longitude\" IS NULL)");
+            // Para aparecer en el catalogo hacen falta ciudad, direccion, telefono y ubicacion
+            t.HasCheckConstraint("CK_Enterprises_Listed",
+                "NOT \"IsListed\" OR (\"City\" IS NOT NULL AND \"Address\" IS NOT NULL AND \"Phone\" IS NOT NULL AND \"Latitude\" IS NOT NULL)");
+        });
+
         e.HasOne<EnterpriseType>().WithMany().HasForeignKey(x => x.EnterpriseTypeId).OnDelete(DeleteBehavior.Restrict);
         e.HasOne<Plan>().WithMany().HasForeignKey(x => x.PlanId).OnDelete(DeleteBehavior.Restrict);
     }
