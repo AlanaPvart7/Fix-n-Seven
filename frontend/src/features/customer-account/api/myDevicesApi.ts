@@ -39,3 +39,7 @@ export const createTransferCodeAsync = async (id: string) =>
 // Foto publica del dueño (se ve sin token)
 export const publicDeviceFileUrl = (fileId: string) =>
   `${import.meta.env.VITE_API_BASE_URL.replace(/\/$/, '')}/public/device-files/${fileId}`
+
+// GET /api/me/devices/{id}/files/{fileId}: el dueño ve sus archivos (tambien privados) con su token
+export const getMyDeviceFileBlobAsync = async (id: string, fileId: string) =>
+  (await apiClient.get<Blob>(`/me/devices/${id}/files/${fileId}`, { responseType: 'blob' })).data

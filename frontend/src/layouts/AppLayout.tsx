@@ -14,7 +14,7 @@ export function AppLayout() {
 
   const salir = () => {
     logout()
-    navigate('/login', { replace: true })
+    navigate('/', { replace: true })
   }
 
   return (

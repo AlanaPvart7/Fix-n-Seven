@@ -1,9 +1,8 @@
-import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Button } from '../../../shared/components/Button'
 import { EmptyState, ErrorState, LoadingState } from '../../../shared/components/Feedback'
 import { Modal } from '../../../shared/components/Modal'
 import { PageHeader } from '../../../shared/components/PageHeader'
+import { GLOSARIO } from '../../../shared/utils/glossary'
 import { Pagination } from '../../../shared/components/Pagination'
 import { useFetch } from '../../../shared/hooks/useFetch'
 import { formatearDinero, formatearFecha } from '../../../shared/utils/format'
@@ -30,23 +29,26 @@ export function OrdersView() {
   const [params, setParams] = useSearchParams()
   const equipoInicial = params.get('nueva')
 
-  const { filters, setFilter, clearFilters, hasFilters, page, setPage, data, loading, error, reload } = useOrders()
+  const estadoInicial = params.get('estado')
+  const { filters, setFilter, clearFilters, hasFilters, page, setPage, data, loading, error, reload } = useOrders(
+    estadoInicial === 'Recibida' || estadoInicial === 'EnProceso' || estadoInicial === 'Cerrada' ? estadoInicial : '',
+  )
   const tecnicos = useFetch(esTecnico ? null : 'tecnicos', getTechniciansAsync)
-  const [creatingState, setCreating] = useState(false)
-  const creating = creatingState || equipoInicial !== null
+  const creating = equipoInicial !== null
 
-  const cerrar = () => { setCreating(false); if (equipoInicial) setParams({}) }
+  const cerrar = () => setParams({})
 
   return (
     <div>
       <PageHeader
         title={esTecnico ? 'Mis órdenes' : 'Órdenes de servicio'}
+        help={GLOSARIO.orden}
         subtitle={esTecnico ? 'Las órdenes que tiene asignadas.' : 'Cada equipo que entra al taller para revisión o reparación.'}
         actions={!esTecnico && (
-          <Button onClick={() => setCreating(true)}>
+          <Link to="/app/recibir" className="btn gap-2 bg-gray-900 text-gray-100 hover:bg-gray-800 dark:bg-gray-100 dark:text-gray-800 dark:hover:bg-white">
             <svg className="shrink-0 fill-current" width="16" height="16" viewBox="0 0 16 16"><path d="M15 7H9V1c0-.6-.4-1-1-1S7 .4 7 1v6H1c-.6 0-1 .4-1 1s.4 1 1 1h6v6c0 .6.4 1 1 1s1-.4 1-1V9h6c.6 0 1-.4 1-1s-.4-1-1-1z" /></svg>
-            <span className="max-xs:sr-only">Nueva orden</span>
-          </Button>
+            <span className="max-xs:sr-only">Recibir equipo</span>
+          </Link>
         )}
       />
 

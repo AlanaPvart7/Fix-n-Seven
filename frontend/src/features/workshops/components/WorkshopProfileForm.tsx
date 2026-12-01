@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { InfoTip } from '../../../shared/components/InfoTip'
+import { GLOSARIO } from '../../../shared/utils/glossary'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Link } from 'react-router-dom'
@@ -61,7 +63,7 @@ function ProfileForm({ profile, enterpriseId, onSaved }: { profile: WorkshopProf
     <form onSubmit={handleSubmit(onSubmit)} className={`${cardClass} mb-6 p-5`} noValidate>
       <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="font-semibold text-gray-800 dark:text-gray-100">Perfil público</h2>
+          <h2 className="font-semibold text-gray-800 dark:text-gray-100">Perfil público<InfoTip text={GLOSARIO.perfilPublico} /></h2>
           <p className="text-sm text-gray-500 dark:text-gray-400">Lo que ven los clientes en el catálogo de talleres y en la página del QR.</p>
         </div>
         {profile.isListed && enterpriseId && (

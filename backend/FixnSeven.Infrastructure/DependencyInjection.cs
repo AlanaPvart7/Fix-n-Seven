@@ -52,6 +52,7 @@ public static class DependencyInjection
 
         // PDF de la orden (QuestPDF + QRCoder)
         services.AddSingleton<IOrderPdfGenerator, QuestOrderPdfGenerator>();
+        services.AddSingleton<IQrCodeGenerator, QrCodeGenerator>();   // QR del certificado para compartir
 
         // 3. Seguridad: contrasenas con BCrypt
         services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();

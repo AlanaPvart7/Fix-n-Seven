@@ -56,8 +56,7 @@ export function PublicReportView() {
   return (
     <div className="space-y-6">
       <div>
-        <Link to={`/verificar/${code}`} className={`text-sm ${textLinkClass}`}>← Volver al certificado</Link>
-        <h1 className="mt-2 text-2xl font-bold text-gray-800 dark:text-gray-100">Reportar un problema</h1>
+        <h1 className=" text-2xl font-bold text-gray-800 dark:text-gray-100">Reportar un problema</h1>
         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
           Certificado <span className="font-mono">{code}</span>. Úselo si el equipo no coincide con lo que dice el certificado.
         </p>

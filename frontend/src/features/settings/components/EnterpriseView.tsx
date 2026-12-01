@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { InfoTip } from '../../../shared/components/InfoTip'
+import { GLOSARIO } from '../../../shared/utils/glossary'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '../../../shared/components/Button'
@@ -101,10 +103,10 @@ function CertificateSettingsForm({ settings, onSaved }: { settings: CertificateS
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-4">
           <FormField label="Vigencia (días)" htmlFor="validityDays" error={errors.validityDays?.message}
-            hint="Cuántos días es válido un certificado desde que se emite.">
+            hint={GLOSARIO.vigencia}>
             <input id="validityDays" type="number" min={1} max={365} className={inputClass(!!errors.validityDays)} {...register('validityDays')} />
           </FormField>
-          <p className="text-sm font-medium text-gray-800 dark:text-gray-100">Puntaje mínimo de cada nivel</p>
+          <p className="text-sm font-medium text-gray-800 dark:text-gray-100">Puntaje mínimo de cada nivel<InfoTip text={GLOSARIO.nivel} /></p>
           <div className="grid grid-cols-3 gap-3">
             <FormField label="Regular desde" htmlFor="regularMin" error={errors.regularMin?.message}>
               <input id="regularMin" type="number" min={1} max={100} className={inputClass(!!errors.regularMin)} {...register('regularMin', { deps: ['buenoMin', 'excelenteMin'] })} />

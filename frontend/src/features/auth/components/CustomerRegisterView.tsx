@@ -35,8 +35,10 @@ export function CustomerRegisterView() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       <div>
-        <h1 className="mb-1 text-3xl font-bold text-gray-800 dark:text-gray-100">Crear cuenta</h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400">Guarde sus equipos certificados y transfiéralos cuando los venda.</p>
+        <h1 className="mb-1 text-3xl font-bold text-gray-800 dark:text-gray-100">Crear cuenta de dueño</h1>
+        <p className="text-sm text-gray-500 dark:text-gray-400">
+          Es gratis. Después agregará su equipo con el código que le dio el taller.
+        </p>
       </div>
       <FormField label="Nombre completo" htmlFor="fullName" error={errors.fullName?.message}>
         <input id="fullName" autoFocus className={inputClass(!!errors.fullName)} {...register('fullName')} />

@@ -215,6 +215,16 @@ public class CustomerAccountService
         return true;
     }
 
+    // El dueno ve SIEMPRE sus archivos (fotos privadas y la factura), con su token
+    public async Task<(Stream Content, string ContentType, string FileName)?> GetMyFileAsync(Guid id, Guid fileId)
+    {
+        if (await _repository.GetMyDeviceAsync(Me, id) is null) return null;
+        var file = await _repository.GetFileAsync(id, fileId);
+        if (file is null) return null;
+        var stream = await _storage.OpenReadAsync(file.StorageKey);
+        return stream is null ? null : (stream, file.ContentType, file.FileName);
+    }
+
     // Publico: foto que el dueno decidio compartir en la consulta del QR
     public async Task<(Stream Content, string ContentType)?> GetPublicPhotoAsync(Guid fileId)
     {

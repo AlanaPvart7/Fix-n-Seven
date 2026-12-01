@@ -1,4 +1,6 @@
 import { Link, Outlet } from 'react-router-dom'
+import { BackButton } from '../shared/components/BackButton'
+import { SessionActions } from './SessionActions'
 import { ThemeToggle } from '../shared/components/ThemeToggle'
 import { Brand } from './Brand'
 
@@ -12,13 +14,16 @@ export function PublicLayout({ wide = false }: { wide?: boolean }) {
           <Link to="/"><Brand /></Link>
           <div className="flex items-center gap-3">
             <ThemeToggle />
-            <Link to="/talleres" className="text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400">Talleres</Link>
-            <Link to="/cuenta/login" className="hidden text-sm font-medium text-gray-500 hover:text-gray-700 sm:inline dark:text-gray-400">Mi cuenta</Link>
-            <Link to="/login" className="text-sm font-medium text-violet-500 hover:text-violet-600">Soy del taller</Link>
+            <Link to="/talleres" className="hidden text-sm font-medium text-gray-500 hover:text-gray-700 sm:inline dark:text-gray-400">Talleres</Link>
+            <SessionActions invitado={<>
+              <Link to="/cuenta/login" className="hidden text-sm font-medium text-gray-500 hover:text-gray-700 sm:inline dark:text-gray-400">Mi cuenta</Link>
+              <Link to="/login" className="text-sm font-medium text-violet-500 hover:text-violet-600">Soy del taller</Link>
+            </>} />
           </div>
         </div>
       </header>
       <main className={`mx-auto ${ancho} px-5 py-8`}>
+        <BackButton className="mb-4" />
         <Outlet />
       </main>
     </div>

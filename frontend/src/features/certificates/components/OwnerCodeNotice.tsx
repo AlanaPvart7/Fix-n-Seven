@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { InfoTip } from '../../../shared/components/InfoTip'
+import { GLOSARIO } from '../../../shared/utils/glossary'
 import { Button } from '../../../shared/components/Button'
 import { linkButtonSecondaryClass } from '../../../shared/utils/styles'
 import type { CertificateResponseDto } from '../types/certificate.types'
@@ -28,10 +30,13 @@ export function OwnerCodeNotice({ certificate, onClose }: { certificate: Certifi
 
       {certificate.ownerCode && (
         <div className="rounded-xl border-2 border-dashed border-violet-500/60 bg-violet-500/10 p-4 text-center">
-          <p className="text-xs font-semibold uppercase text-violet-700 dark:text-violet-400">Código privado del dueño</p>
+          <p className="text-xs font-semibold uppercase text-violet-700 dark:text-violet-400">Código privado del dueño<InfoTip text={GLOSARIO.codigoDueno} /></p>
           <p className="my-2 font-mono text-2xl font-bold tracking-wider text-gray-800 dark:text-gray-100">{certificate.ownerCode}</p>
           <p className="text-xs text-gray-600 dark:text-gray-400">
-            Entréguelo al dueño del equipo: con él vincula el equipo a su cuenta. <strong>No se volverá a mostrar.</strong>
+            <strong>No se volverá a mostrar.</strong> Anótelo en la factura o en una tarjeta y entrégueselo al dueño junto con el PDF.
+          </p>
+          <p className="mt-2 text-xs text-gray-600 dark:text-gray-400">
+            El dueño entra a <strong>fix n' seven → Mi cuenta → Vincular equipo</strong> con este código y el código del QR.
           </p>
           <Button type="button" variant="secondary" className="mt-3" onClick={copiar}>{copiado ? '¡Copiado!' : 'Copiar código'}</Button>
         </div>

@@ -22,3 +22,10 @@ export const revokeCertificateAsync = async (id: string, dto: RevokeCertificateR
 // Las fotos publicas del dueno vienen como ruta /api/...: se arma la URL completa
 export const publicFileUrl = (path: string) =>
   `${import.meta.env.VITE_API_BASE_URL.replace(/\/api\/?$/, '')}${path}`
+
+// GET /api/public/certificates/{code}/qr -> imagen PNG del QR (para mostrarlo y compartirlo)
+export const certificateQrUrl = (code: string) =>
+  `${import.meta.env.VITE_API_BASE_URL.replace(/\/$/, '')}/public/certificates/${encodeURIComponent(code)}/qr`
+
+// Enlace publico del certificado (la misma pagina que abre el QR)
+export const certificatePageUrl = (code: string) => `${window.location.origin}/verificar/${encodeURIComponent(code)}`

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { Button } from '../../../shared/components/Button'
 import { DataItem } from '../../../shared/components/DataItem'
 import { ErrorState, LoadingState, ServerErrorBanner, SuccessBanner } from '../../../shared/components/Feedback'
@@ -20,6 +20,7 @@ import { OrderCertificateCard } from './detail/OrderCertificateCard'
 import { OrderEquipmentCard } from './detail/OrderEquipmentCard'
 import { OrderItemsSection } from './detail/OrderItemsSection'
 import { OrderPaymentsSection } from './detail/OrderPaymentsSection'
+import { OrderProgress } from './detail/OrderProgress'
 import { sectionTitle } from './detail/sectionStyles'
 import { OrderStatusBadge } from './OrderStatusBadge'
 import { PaymentForm } from './PaymentForm'
@@ -30,6 +31,7 @@ type Dialogo = 'asignar' | 'item' | 'cerrar' | 'pago' | 'certificado' | null
 // y cada accion en su formulario; aqui se decide QUE se muestra segun el rol y el estado.
 export function OrderDetailView() {
   const { id = '' } = useParams()
+  const location = useLocation()
   const { session } = useAuth()
   const esRecepcionOAdmin = session?.role === 'Admin' || session?.role === 'Reception'
   const esTecnicoOAdmin = session?.role === 'Admin' || session?.role === 'Technician'
@@ -38,7 +40,10 @@ export function OrderDetailView() {
   const pdf = useOrderPdf(id)
   const [dialogo, setDialogo] = useState<Dialogo>(null)
   const [emitido, setEmitido] = useState<CertificateResponseDto | null>(null)
-  const [aviso, setAviso] = useState<string | null>(null)
+  // Viene del asistente "Recibir equipo"
+  const [aviso, setAviso] = useState<string | null>(
+    (location.state as { recibido?: boolean } | null)?.recibido ? '✓ Equipo recibido. Abajo verá el siguiente paso de la orden.' : null,
+  )
   const [versionPagos, setVersionPagos] = useState(0)
 
   const abrir = (d: Dialogo) => { setAviso(null); setDialogo(d) }
@@ -94,6 +99,8 @@ export function OrderDetailView() {
 
       {pdf.error && <div className="mb-4"><ServerErrorBanner message={pdf.error} /></div>}
       {aviso && <div className="mb-4"><SuccessBanner message={aviso} onClose={() => setAviso(null)} /></div>}
+
+      <OrderProgress order={o} canManage={esRecepcionOAdmin} canRepair={esTecnicoOAdmin} onAction={abrir} />
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">

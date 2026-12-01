@@ -38,7 +38,7 @@ export function LoginView() {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
       <div>
         <h1 className="mb-1 text-3xl font-bold text-gray-800 dark:text-gray-100">¡Bienvenido! ✨</h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400">Personal del taller o del distribuidor.</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400">Entrada para el personal del taller: administración, recepción y técnicos.</p>
       </div>
 
       {sessionExpired && (

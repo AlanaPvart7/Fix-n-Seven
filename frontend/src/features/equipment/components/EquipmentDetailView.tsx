@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { InfoTip } from '../../../shared/components/InfoTip'
+import { GLOSARIO } from '../../../shared/utils/glossary'
 import { Link, useParams } from 'react-router-dom'
 import { Button } from '../../../shared/components/Button'
 import { DataItem } from '../../../shared/components/DataItem'
@@ -83,7 +85,7 @@ export function EquipmentDetailView() {
 
         {/* Certificado activo */}
         <section className={`${cardClass} p-5 lg:col-span-2 ${cert ? `border-l-4 ${cert.status === 'Vigente' ? 'border-green-500' : 'border-yellow-500'}` : ''}`}>
-          <h2 className="mb-4 font-semibold text-gray-800 dark:text-gray-100">Certificado de estado</h2>
+          <h2 className="mb-4 font-semibold text-gray-800 dark:text-gray-100">Certificado de estado<InfoTip text={GLOSARIO.certificado} /></h2>
           {!cert ? (
             <p className="text-sm text-gray-500 dark:text-gray-400">
               Este equipo no tiene un certificado activo. Se emite desde una orden de servicio cerrada.

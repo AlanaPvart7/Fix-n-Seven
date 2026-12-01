@@ -87,6 +87,16 @@ public class MyDevicesController : ControllerBase
             : Problem(detail: result.Error, statusCode: result.StatusCode);
     }
 
+    // GET /api/me/devices/{id}/files/{fileId}  (el dueno descarga o ve sus archivos, tambien los privados)
+    [HttpGet("{id:guid}/files/{fileId:guid}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetFile(Guid id, Guid fileId)
+    {
+        var file = await _service.GetMyFileAsync(id, fileId);
+        return file is null ? NotFound() : File(file.Value.Content, file.Value.ContentType, file.Value.FileName);
+    }
+
     // DELETE /api/me/devices/{id}/files/{fileId}
     [HttpDelete("{id:guid}/files/{fileId:guid}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]

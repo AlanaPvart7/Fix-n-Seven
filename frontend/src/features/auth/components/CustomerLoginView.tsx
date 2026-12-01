@@ -36,8 +36,11 @@ export function CustomerLoginView() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
       <div>
-        <h1 className="mb-1 text-3xl font-bold text-gray-800 dark:text-gray-100">Mi cuenta 📱</h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400">Para dueños de equipos certificados.</p>
+        <h1 className="mb-1 text-3xl font-bold text-gray-800 dark:text-gray-100">Mi cuenta de dueño 📱</h1>
+        <p className="text-sm text-gray-500 dark:text-gray-400">
+          Para personas que tienen (o compraron) un equipo certificado por un taller. ¿Usted es del taller?{' '}
+          <Link to="/login" className="font-medium text-violet-500 hover:text-violet-600">Entre aquí</Link>.
+        </p>
       </div>
       {sessionExpired && (
         <div className="flex items-start justify-between gap-2 rounded-lg bg-yellow-500 px-3 py-2 text-sm text-white">

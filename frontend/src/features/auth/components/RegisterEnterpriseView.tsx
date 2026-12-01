@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Button } from '../../../shared/components/Button'
 import { FormField } from '../../../shared/components/FormField'
 import { ServerErrorBanner } from '../../../shared/components/Feedback'
@@ -16,22 +16,32 @@ import type { EnterpriseTypeResponseDto, PlanResponseDto } from '../types/auth.t
 export function RegisterEnterpriseView() {
   const { registerEnterprise } = useAuth()
   const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const planElegido = params.get('plan')   // viene de la seccion de planes de la portada
   const [types, setTypes] = useState<EnterpriseTypeResponseDto[]>([])
   const [plans, setPlans] = useState<PlanResponseDto[]>([])
   const [errorCatalogos, setErrorCatalogos] = useState<string | null>(null)
   const [errorServidor, setErrorServidor] = useState<string | null>(null)
 
-  useEffect(() => {
-    Promise.all([getEnterpriseTypesAsync(), getPlansAsync()])
-      .then(([t, p]) => { setTypes(t); setPlans(p) })
-      .catch((e) => setErrorCatalogos(extraerMensajeErrorBackend(e)))
-  }, [])
-
-  const { register, handleSubmit, setError, formState: { errors, isValid, isSubmitting } } = useForm({
+  const { register, handleSubmit, setError, setValue, formState: { errors, isValid, isSubmitting } } = useForm({
     resolver: zodResolver(registerEnterpriseSchema),
     mode: 'onChange',
     defaultValues: { enterpriseName: '', enterpriseTypeId: '', planId: '', adminFullName: '', adminEmail: '', password: '' },
   })
+
+  useEffect(() => {
+    Promise.all([getEnterpriseTypesAsync(), getPlansAsync()])
+      .then(([t, p]) => {
+        setTypes(t)
+        setPlans(p)
+      })
+      .catch((e) => setErrorCatalogos(extraerMensajeErrorBackend(e)))
+  }, [])
+
+  // El plan elegido en la portada (?plan=) se marca cuando las opciones del select ya estan dibujadas
+  useEffect(() => {
+    if (planElegido && plans.some((x) => x.id === planElegido)) setValue('planId', planElegido, { shouldValidate: true })
+  }, [planElegido, plans, setValue])
 
   const onSubmit = async (datos: RegisterEnterpriseSchemaType) => {
     try {

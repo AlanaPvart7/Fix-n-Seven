@@ -88,6 +88,10 @@ export const router = createBrowserRouter([
                     lazy: async () => ({ Component: (await import('../features/customers/components/CustomersView')).CustomersView }),
                   },
                   {
+                    path: 'recibir',
+                    lazy: async () => ({ Component: (await import('../features/orders/components/receive/ReceiveEquipmentView')).ReceiveEquipmentView }),
+                  },
+                  {
                     path: 'recordatorios',
                     lazy: async () => ({ Component: (await import('../features/reminders/components/RemindersView')).RemindersView }),
                   },
@@ -96,6 +100,10 @@ export const router = createBrowserRouter([
                     lazy: async () => ({ Component: (await import('../features/equipment/components/EquipmentView')).EquipmentView }),
                   },
                 ],
+              },
+              {
+                path: 'guia',
+                lazy: async () => ({ Component: (await import('../features/help/components/GuideView')).GuideView }),
               },
               // Ordenes: todo el personal (el tecnico solo ve las suyas, lo filtra la API)
               {

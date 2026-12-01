@@ -1,7 +1,7 @@
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { ErrorState, LoadingState } from '../../../shared/components/Feedback'
 import { useFetch } from '../../../shared/hooks/useFetch'
-import { cardClass, textLinkClass } from '../../../shared/utils/styles'
+import { cardClass } from '../../../shared/utils/styles'
 import { direccionCompleta, directionsUrl, getWorkshopAsync, whatsAppUrl } from '../api/workshopsApi'
 import { WorkshopsMap } from './WorkshopsMap'
 
@@ -19,7 +19,6 @@ export function WorkshopDetailView() {
 
   return (
     <div className="space-y-6">
-      <Link to="/talleres" className={`text-sm ${textLinkClass}`}>← Todos los talleres</Link>
 
       <div className={`${cardClass} p-5`}>
         <div className="flex flex-wrap items-start gap-4">

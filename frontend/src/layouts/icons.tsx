@@ -1,7 +1,9 @@
 // Iconos 16x16 del menu (estilo Mosaic: relleno con currentColor)
-export type IconName = 'home' | 'customers' | 'equipment' | 'orders' | 'reminders' | 'reports' | 'team' | 'settings' | 'income' | 'devices'
+export type IconName = 'home' | 'customers' | 'equipment' | 'orders' | 'reminders' | 'reports' | 'team' | 'settings' | 'income' | 'devices' | 'receive' | 'help'
 
 const paths: Record<IconName, string> = {
+  receive: 'M8 0a1 1 0 0 1 1 1v7.6l2.3-2.3 1.4 1.4L8 12.4 3.3 7.7l1.4-1.4L7 8.6V1a1 1 0 0 1 1-1ZM1 11a1 1 0 0 1 1 1v2h12v-2a1 1 0 1 1 2 0v3a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z',
+  help: 'M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm0 14a6 6 0 1 1 0-12 6 6 0 0 1 0 12Zm-1-4h2v2H7v-2Zm1-6a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 8 7a1 1 0 0 0-1 1v1h2v-.2A2.5 2.5 0 0 0 8 4Z',
   home: 'M5.936.278A7.983 7.983 0 0 1 8 0a8 8 0 1 1-8 8c0-.722.104-1.413.278-2.064a1 1 0 1 1 1.932.516A5.99 5.99 0 0 0 2 8a6 6 0 1 0 6-6c-.53 0-1.045.076-1.548.21A1 1 0 1 1 5.936.278ZM6.068 7.482A2.003 2.003 0 0 0 8 10a2 2 0 1 0-.518-3.932L3.707 2.293a1 1 0 0 0-1.414 1.414l3.775 3.775Z',
   customers: 'M12.311 9.527c-1.161-.393-1.85-.825-2.143-1.175A3.991 3.991 0 0 0 12 5V4c0-2.206-1.794-4-4-4S4 1.794 4 4v1c0 1.406.732 2.639 1.832 3.352-.292.35-.981.782-2.142 1.175A3.942 3.942 0 0 0 1 13.26V16h14v-2.74c0-1.69-1.081-3.19-2.689-3.733ZM6 4c0-1.103.897-2 2-2s2 .897 2 2v1c0 1.103-.897 2-2 2s-2-.897-2-2V4Zm7 10H3v-.74c0-.831.534-1.569 1.33-1.838 1.845-.624 3-1.436 3.452-2.422h.436c.452.986 1.607 1.798 3.453 2.422A1.943 1.943 0 0 1 13 13.26V14Z',
   equipment: 'M11 0H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2Zm0 14H5V2h6v12ZM7 11h2v2H7z',

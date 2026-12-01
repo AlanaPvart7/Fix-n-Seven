@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { EmptyState, ErrorState, LoadingState } from '../../../shared/components/Feedback'
 import { PageHeader } from '../../../shared/components/PageHeader'
+import { GLOSARIO } from '../../../shared/utils/glossary'
 import { Pagination } from '../../../shared/components/Pagination'
 import { useFetch } from '../../../shared/hooks/useFetch'
 import { formatearFecha } from '../../../shared/utils/format'
@@ -27,7 +28,7 @@ export function ReportsView() {
 
   return (
     <div>
-      <PageHeader title="Reportes" subtitle="Avisos de compradores o distribuidores que dicen que un certificado no coincide con el equipo." />
+      <PageHeader title="Reportes de certificados" help={GLOSARIO.reporte} subtitle="Avisos de compradores o distribuidores que dicen que un certificado no coincide con el equipo." />
 
       <ul className="mb-5 flex flex-wrap gap-2">
         {pestanas.map((p) => (

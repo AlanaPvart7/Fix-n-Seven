@@ -6,6 +6,7 @@ import { formatearFecha } from '../../../shared/utils/format'
 import { getPublicCertificateAsync, publicFileUrl } from '../api/certificatesApi'
 import type { PublicCertificateResponseDto } from '../types/certificate.types'
 import { CertificateStatusBadge, GradeBadge } from './CertificateStatusBadge'
+import { ShareCertificate } from './ShareCertificate'
 
 // HU-16: lo que ve quien escanea el QR. Sin cuenta y sin datos personales del dueno.
 export function PublicCertificateView() {
@@ -84,6 +85,10 @@ export function PublicCertificateView() {
           )}
         </div>
       )}
+
+      <div className={card}>
+        <ShareCertificate code={cert.verificationCode} title={`${cert.brand} ${cert.model}`} />
+      </div>
 
       <div className={`${card} flex flex-wrap items-center justify-between gap-3`}>
         <p className="text-sm text-gray-600 dark:text-gray-400">¿El equipo no coincide con lo que dice este certificado?</p>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { GLOSARIO } from '../../../shared/utils/glossary'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '../../../shared/components/Button'
@@ -61,7 +62,7 @@ function IssueForm({ equipmentId, serviceOrderId, onIssued, onCancel, scale, val
         cualquier comprador puede escanear para verificar el estado del equipo.
       </p>
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField label="Nivel" htmlFor="grade" error={errors.grade?.message}>
+        <FormField label="Nivel" htmlFor="grade" error={errors.grade?.message} hint={GLOSARIO.nivel}>
           <select id="grade" className={selectClass(!!errors.grade)} {...register('grade')}>
             {scale.map((g) => <option key={g.grade} value={g.grade}>{g.grade} ({g.minScore}–{g.maxScore})</option>)}
           </select>

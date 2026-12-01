@@ -5,6 +5,7 @@ import { Button } from '../../../shared/components/Button'
 import { EmptyState, ErrorState, LoadingState, ServerErrorBanner, SuccessBanner } from '../../../shared/components/Feedback'
 import { Modal } from '../../../shared/components/Modal'
 import { PageHeader } from '../../../shared/components/PageHeader'
+import { GLOSARIO } from '../../../shared/utils/glossary'
 import { extraerMensajeErrorBackend } from '../../../shared/api/errors'
 import { useFetch } from '../../../shared/hooks/useFetch'
 import { formatearFechaSola } from '../../../shared/utils/format'
@@ -49,6 +50,7 @@ export function RemindersView() {
     <div>
       <PageHeader
         title="Recordatorios"
+        help={GLOSARIO.recordatorio}
         subtitle="Clientes a quienes llamar para el próximo mantenimiento. Los vencidos aparecen primero."
         actions={
           <Button onClick={() => { setAviso(null); setCreating(true) }}>
