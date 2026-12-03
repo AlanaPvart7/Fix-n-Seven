@@ -12,7 +12,7 @@ import { loginSchema, type LoginSchemaType } from '../schemas/auth.schema'
 
 // HU-02: login de empleados del taller (Admin, Recepcion, Tecnico)
 export function LoginView() {
-  const { loginEmployee, sessionExpired, dismissExpired } = useAuth()
+  const { loginEmployee, sessionEnded, dismissExpired } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const from = (location.state as { from?: string } | null)?.from ?? '/app'
@@ -41,9 +41,9 @@ export function LoginView() {
         <p className="text-sm text-gray-500 dark:text-gray-400">Entrada para el personal del taller: administración, recepción y técnicos.</p>
       </div>
 
-      {sessionExpired && (
+      {sessionEnded && (
         <div className="flex items-start justify-between gap-2 rounded-lg bg-yellow-500 px-3 py-2 text-sm text-white">
-          <span>⏰ Su sesión venció. Vuelva a iniciar sesión.</span>
+          <span>{sessionEnded === 'idle' ? '🔒 Cerramos su sesión porque pasaron 15 minutos sin actividad. Vuelva a entrar.' : '⏰ Su sesión venció. Vuelva a iniciar sesión.'}</span>
           <button type="button" onClick={dismissExpired} className="cursor-pointer">✕</button>
         </div>
       )}

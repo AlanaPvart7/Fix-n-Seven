@@ -20,6 +20,12 @@ public class EnterpriseConfiguration : IEntityTypeConfiguration<Enterprise>
         e.Property(x => x.WhatsApp).HasMaxLength(20);
         e.Property(x => x.OpeningHours).HasMaxLength(120);
         e.HasIndex(x => new { x.IsListed, x.City });
+
+        // Metodo de pago de la mensualidad
+        e.Property(x => x.BillingMethod).HasMaxLength(15);
+        e.Property(x => x.CardHolder).HasMaxLength(120);
+        e.Property(x => x.CardBrand).HasMaxLength(20);
+        e.Property(x => x.CardLast4).HasMaxLength(4);
         e.ToTable(t =>
         {
             t.HasCheckConstraint("CK_Enterprises_Latitude", "\"Latitude\" IS NULL OR \"Latitude\" BETWEEN -90 AND 90");
@@ -29,6 +35,9 @@ public class EnterpriseConfiguration : IEntityTypeConfiguration<Enterprise>
             // Para aparecer en el catalogo hacen falta ciudad, direccion, telefono y ubicacion
             t.HasCheckConstraint("CK_Enterprises_Listed",
                 "NOT \"IsListed\" OR (\"City\" IS NOT NULL AND \"Address\" IS NOT NULL AND \"Phone\" IS NOT NULL AND \"Latitude\" IS NOT NULL)");
+            t.HasCheckConstraint("CK_Enterprises_BillingMethod", "\"BillingMethod\" IS NULL OR \"BillingMethod\" IN ('Tarjeta','Transferencia')");
+            t.HasCheckConstraint("CK_Enterprises_CardLast4", "\"CardLast4\" IS NULL OR \"CardLast4\" ~ '^[0-9]{4}$'");
+            t.HasCheckConstraint("CK_Enterprises_CardExpMonth", "\"CardExpMonth\" IS NULL OR \"CardExpMonth\" BETWEEN 1 AND 12");
         });
 
         e.HasOne<EnterpriseType>().WithMany().HasForeignKey(x => x.EnterpriseTypeId).OnDelete(DeleteBehavior.Restrict);

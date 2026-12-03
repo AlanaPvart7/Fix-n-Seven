@@ -105,6 +105,10 @@ export const router = createBrowserRouter([
                 path: 'guia',
                 lazy: async () => ({ Component: (await import('../features/help/components/GuideView')).GuideView }),
               },
+              {
+                path: 'soporte',
+                lazy: async () => ({ Component: (await import('../features/help/components/SupportView')).SupportView }),
+              },
               // Ordenes: todo el personal (el tecnico solo ve las suyas, lo filtra la API)
               {
                 path: 'ordenes',
@@ -146,6 +150,10 @@ export const router = createBrowserRouter([
                     lazy: async () => ({ Component: (await import('../features/settings/components/EnterpriseView')).EnterpriseView }),
                   },
                   {
+                    path: 'plan',
+                    lazy: async () => ({ Component: (await import('../features/billing/components/BillingView')).BillingView }),
+                  },
+                  {
                     path: 'empleados',
                     lazy: async () => ({ Component: (await import('../features/employees/components/EmployeesView')).EmployeesView }),
                   },
@@ -176,6 +184,14 @@ export const router = createBrowserRouter([
               {
                 path: 'equipos/:id',
                 lazy: async () => ({ Component: (await import('../features/customer-account/components/MyDeviceDetailView')).MyDeviceDetailView }),
+              },
+              {
+                path: 'datos',
+                lazy: async () => ({ Component: (await import('../features/customer-account/components/MyProfileView')).MyProfileView }),
+              },
+              {
+                path: 'ayuda',
+                lazy: async () => ({ Component: (await import('../features/customer-account/components/CustomerHelpView')).CustomerHelpView }),
               },
               { path: '*', element: <NotFoundView /> },
             ],

@@ -1,7 +1,9 @@
 // Iconos 16x16 del menu (estilo Mosaic: relleno con currentColor)
-export type IconName = 'home' | 'customers' | 'equipment' | 'orders' | 'reminders' | 'reports' | 'team' | 'settings' | 'income' | 'devices' | 'receive' | 'help'
+export type IconName = 'home' | 'customers' | 'equipment' | 'orders' | 'reminders' | 'reports' | 'team' | 'settings' | 'income' | 'devices' | 'receive' | 'help' | 'billing' | 'support'
 
 const paths: Record<IconName, string> = {
+  billing: 'M14 2H2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Zm0 10H2V7h12v5Zm0-7H2V4h12v1ZM3 9h4v2H3z',
+  support: 'M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm4.9 7h-2.1a3 3 0 0 0-1.8-1.8V3.1A5 5 0 0 1 12.9 7ZM8 10a2 2 0 1 1 0-4 2 2 0 0 1 0 4ZM7 3.1v2.1A3 3 0 0 0 5.2 7H3.1A5 5 0 0 1 7 3.1ZM3.1 9h2.1A3 3 0 0 0 7 10.8v2.1A5 5 0 0 1 3.1 9ZM9 12.9v-2.1A3 3 0 0 0 10.8 9h2.1A5 5 0 0 1 9 12.9Z',
   receive: 'M8 0a1 1 0 0 1 1 1v7.6l2.3-2.3 1.4 1.4L8 12.4 3.3 7.7l1.4-1.4L7 8.6V1a1 1 0 0 1 1-1ZM1 11a1 1 0 0 1 1 1v2h12v-2a1 1 0 1 1 2 0v3a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z',
   help: 'M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm0 14a6 6 0 1 1 0-12 6 6 0 0 1 0 12Zm-1-4h2v2H7v-2Zm1-6a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 8 7a1 1 0 0 0-1 1v1h2v-.2A2.5 2.5 0 0 0 8 4Z',
   home: 'M5.936.278A7.983 7.983 0 0 1 8 0a8 8 0 1 1-8 8c0-.722.104-1.413.278-2.064a1 1 0 1 1 1.932.516A5.99 5.99 0 0 0 2 8a6 6 0 1 0 6-6c-.53 0-1.045.076-1.548.21A1 1 0 1 1 5.936.278ZM6.068 7.482A2.003 2.003 0 0 0 8 10a2 2 0 1 0-.518-3.932L3.707 2.293a1 1 0 0 0-1.414 1.414l3.775 3.775Z',

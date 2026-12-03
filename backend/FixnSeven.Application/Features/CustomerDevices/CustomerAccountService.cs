@@ -65,6 +65,36 @@ public class CustomerAccountService
         return ServiceResult<CustomerLoginResponseDto>.Ok(new CustomerLoginResponseDto(token, expiresAt, account.Id, account.FullName));
     }
 
+    // ---------- Mis datos ----------
+    public async Task<CustomerProfileResponseDto?> GetProfileAsync()
+    {
+        var account = await _repository.GetAccountAsync(Me);
+        return account is null ? null
+            : new CustomerProfileResponseDto(account.FullName, account.Email, account.Phone, account.CreatedAt);
+    }
+
+    public async Task<ServiceResult<CustomerProfileResponseDto>> UpdateProfileAsync(UpdateCustomerProfileRequestDto request)
+    {
+        var account = await _repository.GetAccountAsync(Me);
+        if (account is null) return ServiceResult<CustomerProfileResponseDto>.Fail(404, "La cuenta no existe.");
+        account.FullName = request.FullName.Trim();
+        account.Phone = string.IsNullOrWhiteSpace(request.Phone) ? null : request.Phone.Trim();
+        await _repository.SaveChangesAsync();
+        return ServiceResult<CustomerProfileResponseDto>.Ok(
+            new CustomerProfileResponseDto(account.FullName, account.Email, account.Phone, account.CreatedAt));
+    }
+
+    public async Task<ServiceResult<bool>> ChangePasswordAsync(ChangeCustomerPasswordRequestDto request)
+    {
+        var account = await _repository.GetAccountAsync(Me);
+        if (account is null) return ServiceResult<bool>.Fail(404, "La cuenta no existe.");
+        if (!_hasher.Verify(request.CurrentPassword, account.PasswordHash))
+            return ServiceResult<bool>.Fail(400, "La contraseña actual no es correcta.");
+        account.PasswordHash = _hasher.Hash(request.NewPassword);
+        await _repository.SaveChangesAsync();
+        return ServiceResult<bool>.Ok(true, 204);
+    }
+
     // ---------- Vincular un equipo ----------
     // Con el codigo privado del dueno (un solo uso) o con un codigo de transferencia vigente.
     // Asi nadie se apropia de un equipo solo con escanear su QR publico.

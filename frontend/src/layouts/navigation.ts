@@ -40,12 +40,14 @@ export const NAV_GROUPS: NavGroup[] = [
       { to: '/app/empleados', label: 'Equipo de trabajo', icon: 'team', roles: ['Admin'] },
       { to: '/app/categorias', label: 'Tipos de equipo', icon: 'devices', roles: ['Admin'] },
       { to: '/app/empresa', label: 'Mi empresa', icon: 'settings', roles: ['Admin'] },
+      { to: '/app/plan', label: 'Mi plan y pagos', icon: 'billing', roles: ['Admin'] },
     ],
   },
   {
     title: 'Ayuda',
     items: [
       { to: '/app/guia', label: 'Guía rápida', icon: 'help', roles: ['Admin', 'Reception', 'Technician'] },
+      { to: '/app/soporte', label: 'Soporte', icon: 'support', roles: ['Admin', 'Reception', 'Technician'] },
     ],
   },
 ]

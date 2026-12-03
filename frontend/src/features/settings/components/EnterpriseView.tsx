@@ -9,7 +9,8 @@ import { ErrorState, LoadingState, ServerErrorBanner, SuccessBanner } from '../.
 import { PageHeader } from '../../../shared/components/PageHeader'
 import { extraerMensajeErrorBackend } from '../../../shared/api/errors'
 import { useFetch } from '../../../shared/hooks/useFetch'
-import { cardClass, inputClass } from '../../../shared/utils/styles'
+import { cardClass, inputClass, linkButtonSecondaryClass } from '../../../shared/utils/styles'
+import { Link } from 'react-router-dom'
 import { getMyEnterpriseAsync } from '../../auth/api/authApi'
 import { GradeBadge } from '../../certificates/components/CertificateStatusBadge'
 import { WorkshopProfileSection } from '../../workshops/components/WorkshopProfileForm'
@@ -38,6 +39,7 @@ export function EnterpriseView() {
               <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">{empresa.data.name}</h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">{empresa.data.enterpriseType} · Plan {empresa.data.plan}</p>
             </div>
+            <Link to="/app/plan" className={linkButtonSecondaryClass}>Ver mi plan y pagos →</Link>
           </div>
         )}
       </section>

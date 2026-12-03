@@ -22,3 +22,13 @@ export const formatearFechaSola = (yyyyMmDd: string | null | undefined): string 
   const [y, m, d] = yyyyMmDd.split('-').map(Number)
   return new Date(y, m - 1, d).toLocaleDateString('es-HN', { day: '2-digit', month: 'short', year: 'numeric' })
 }
+
+// Precios de los planes del SaaS (en dolares)
+export const formatearDolares = (valor: number): string =>
+  `$${valor.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+
+// "2026-12" -> "diciembre 2026"
+export const formatearMes = (yyyyMm: string): string => {
+  const [y, m] = yyyyMm.split('-').map(Number)
+  return new Date(y, m - 1, 1).toLocaleDateString('es-HN', { month: 'long', year: 'numeric' })
+}

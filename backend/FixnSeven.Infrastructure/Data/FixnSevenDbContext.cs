@@ -32,6 +32,7 @@ public class FixnSevenDbContext : DbContext
     public DbSet<CertificateGradeScale> CertificateGradeScales => Set<CertificateGradeScale>();
     public DbSet<Report> Reports => Set<Report>();
     public DbSet<ReportAttachment> ReportAttachments => Set<ReportAttachment>();
+    public DbSet<SubscriptionPayment> SubscriptionPayments => Set<SubscriptionPayment>();
     // Globales (sin EnterpriseId ni filtro): cuentas de compradores
     public DbSet<CustomerAccount> CustomerAccounts => Set<CustomerAccount>();
     public DbSet<CustomerDevice> CustomerDevices => Set<CustomerDevice>();
@@ -56,6 +57,7 @@ public class FixnSevenDbContext : DbContext
         modelBuilder.Entity<CertificateGradeScale>().HasQueryFilter(x => x.EnterpriseId == CurrentEnterpriseId);
         modelBuilder.Entity<Report>().HasQueryFilter(x => x.EnterpriseId == CurrentEnterpriseId);
         modelBuilder.Entity<ReportAttachment>().HasQueryFilter(x => x.EnterpriseId == CurrentEnterpriseId);
+        modelBuilder.Entity<SubscriptionPayment>().HasQueryFilter(x => x.EnterpriseId == CurrentEnterpriseId);
     }
 
     // Al guardar: el EnterpriseId lo pone el sistema (desde el token) y nunca se puede cambiar

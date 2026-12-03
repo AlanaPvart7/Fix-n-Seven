@@ -1882,3 +1882,175 @@ Content-Type: application/json
   "verificationCode": "{{fCert.response.body.verificationCode}}",
   "code": "MALO-0006-AAAA"
 }
+
+
+### ===== MENSUALIDAD DEL TALLER: PLAN Y PAGOS (ejecutar despues de la A4, token de Admin) =====
+
+### G1. Resumen: plan, estado del mes, uso e historial (200)
+GET {{api}}/billing
+Authorization: Bearer {{login.response.body.token}}
+
+### G2. Sin token (401)
+GET {{api}}/billing
+
+### G3. Un tecnico intenta verlo (403: solo Admin)
+GET {{api}}/billing
+Authorization: Bearer {{loginTec.response.body.token}}
+
+### G4. Pagar sin metodo de pago (400)
+POST {{api}}/billing/pay
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "reference": null }
+
+### G5. Tarjeta vencida (400, FluentValidation en CardExpYear)
+PUT {{api}}/billing/payment-method
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "method": "Tarjeta",
+  "cardHolder": "Alana Admin",
+  "cardBrand": "Visa",
+  "cardLast4": "4242",
+  "cardExpMonth": 1,
+  "cardExpYear": 2020
+}
+
+### G6. Ultimos 4 digitos mal escritos (400)
+PUT {{api}}/billing/payment-method
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "method": "Tarjeta",
+  "cardHolder": "Alana Admin",
+  "cardBrand": "Visa",
+  "cardLast4": "42",
+  "cardExpMonth": 12,
+  "cardExpYear": 2030
+}
+
+### G7. Guardar tarjeta (204). Solo marca y ultimos 4: nunca el numero completo ni el CVC
+PUT {{api}}/billing/payment-method
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "method": "Tarjeta",
+  "cardHolder": "Alana Admin",
+  "cardBrand": "Visa",
+  "cardLast4": "4242",
+  "cardExpMonth": 12,
+  "cardExpYear": 2030
+}
+
+### G8. Pagar el mes (201, modo demostracion)
+POST {{api}}/billing/pay
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "reference": null }
+
+### G9. Pagar otra vez el mismo mes (409)
+POST {{api}}/billing/pay
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "reference": null }
+
+### G10. Cambiar a transferencia (204: se borran los datos de la tarjeta)
+PUT {{api}}/billing/payment-method
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "method": "Transferencia",
+  "cardHolder": null,
+  "cardBrand": null,
+  "cardLast4": null,
+  "cardExpMonth": null,
+  "cardExpYear": null
+}
+
+### G11. Cambiar al plan Profesional (204)
+PUT {{api}}/billing/plan
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "planId": "0192f000-0000-7000-8000-000000000202" }
+
+### G12. Cambiar al mismo plan (400)
+PUT {{api}}/billing/plan
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "planId": "0192f000-0000-7000-8000-000000000202" }
+
+### G13. Plan que no existe (404)
+PUT {{api}}/billing/plan
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "planId": "0192f000-0000-7000-8000-000000000999" }
+
+### G14. Volver al plan Basico (204)
+PUT {{api}}/billing/plan
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "planId": "0192f000-0000-7000-8000-000000000201" }
+
+
+### ===== MIS DATOS DEL COMPRADOR (ejecutar despues de la F7, token de Ana) =====
+
+### H1. Ver mis datos (200)
+GET {{api}}/me/account
+Authorization: Bearer {{fA.response.body.token}}
+
+### H2. Un empleado intenta verlo (403: solo Customer)
+GET {{api}}/me/account
+Authorization: Bearer {{login.response.body.token}}
+
+### H3. Nombre vacio (400)
+PUT {{api}}/me/account
+Authorization: Bearer {{fA.response.body.token}}
+Content-Type: application/json
+
+{ "fullName": "", "phone": null }
+
+### H4. Cambiar nombre y telefono (200)
+PUT {{api}}/me/account
+Authorization: Bearer {{fA.response.body.token}}
+Content-Type: application/json
+
+{ "fullName": "Ana María Compradora", "phone": "9999-0000" }
+
+### H5. Contraseña actual incorrecta (400)
+PUT {{api}}/me/account/password
+Authorization: Bearer {{fA.response.body.token}}
+Content-Type: application/json
+
+{ "currentPassword": "NoEsLaMia1", "newPassword": "Nueva12345" }
+
+### H6. Contraseña nueva debil (400)
+PUT {{api}}/me/account/password
+Authorization: Bearer {{fA.response.body.token}}
+Content-Type: application/json
+
+{ "currentPassword": "Compradora1", "newPassword": "123" }
+
+### H7. Cambiar la contraseña (204)
+PUT {{api}}/me/account/password
+Authorization: Bearer {{fA.response.body.token}}
+Content-Type: application/json
+
+{ "currentPassword": "Compradora1", "newPassword": "Compradora2" }
+
+### H8. Dejarla como estaba, para poder repetir las pruebas F (204)
+PUT {{api}}/me/account/password
+Authorization: Bearer {{fA.response.body.token}}
+Content-Type: application/json
+
+{ "currentPassword": "Compradora2", "newPassword": "Compradora1" }

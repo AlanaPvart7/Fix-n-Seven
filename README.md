@@ -56,3 +56,45 @@ dotnet run --project FixnSeven.API
 # 3. Web  (http://localhost:5173)
 cd frontend && cp example.env .env && pnpm install && pnpm dev
 ```
+
+## Integración continua (GitHub Actions)
+
+`.github/workflows/ci.yml` corre en cada *push* o *pull request* a `main`, en 3 etapas:
+
+| Job | Qué revisa |
+|---|---|
+| `backend` | `dotnet restore` + `dotnet build -c Release` de la API |
+| `frontend` | `pnpm install --frozen-lockfile` + `pnpm lint` (ESLint) + `pnpm build` (TypeScript + Vite) |
+| `docker` | Construye las dos imágenes (solo si los dos jobs anteriores pasaron) |
+
+Si un job falla, GitHub marca el commit con ❌ y **Render no despliega** esa versión.
+
+## Despliegue continuo (nube)
+
+| Pieza | Servicio | Cómo se actualiza |
+|---|---|---|
+| Base de datos | **Neon** (PostgreSQL administrado) | La API aplica las migraciones al arrancar (`Database__MigrateOnStartup=true`) |
+| API | **Render** (imagen de `backend/Dockerfile`) | Solo, en cada push a `main`, **después de que pase la CI** · salud en `/health` |
+| Web | **Vercel** (`frontend/`, `vercel.json` para las rutas de la SPA) | Solo, en cada push a `main` |
+
+Los secretos (cadena de conexión, clave JWT, `CORS_ALLOWED_ORIGINS`, `VITE_API_BASE_URL`) viven en las variables
+de entorno de cada servicio, **nunca** en el repositorio.
+
+## En otra computadora
+
+```bash
+git clone <url-del-repositorio> && cd Fix-n-Seven
+docker compose up --build          # todo listo en http://localhost:8080
+```
+
+Para programar sin Docker, siga **Desarrollo sin Docker** (arriba). Si alguien agregó una migración nueva,
+corra `dotnet ef database update` antes de `dotnet run`.
+
+## Seguridad en el frontend
+
+- **JWT** guardado en `localStorage` (sobrevive a F5); el interceptor de Axios lo envía en cada petición.
+- Si la API responde **401**, el interceptor borra la sesión y manda al login con el aviso “Su sesión venció”.
+- **Cierre por inactividad:** tras 15 minutos sin usar la página aparece un aviso de 1 minuto y luego se cierra la
+  sesión (`shared/hooks/useIdleLogout.ts`). La actividad se comparte entre pestañas.
+- Rutas privadas con `ProtectedRoute` por rol; la API vuelve a validar con `[Authorize(Roles = ...)]`.
+- De la tarjeta de la mensualidad solo se guardan la **marca y los últimos 4 dígitos** (modo demostración, sin cobro real).

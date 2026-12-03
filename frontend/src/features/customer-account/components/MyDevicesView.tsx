@@ -5,121 +5,128 @@ import { ErrorState, LoadingState } from '../../../shared/components/Feedback'
 import { Modal } from '../../../shared/components/Modal'
 import { Pagination } from '../../../shared/components/Pagination'
 import { useFetch } from '../../../shared/hooks/useFetch'
-import { formatearFecha } from '../../../shared/utils/format'
-import { cardClass, inputClass } from '../../../shared/utils/styles'
+import { cardClass, inputClass, textLinkClass } from '../../../shared/utils/styles'
 import { useAuth } from '../../auth/context/useAuth'
-import { CertificateStatusBadge, GradeBadge } from '../../certificates/components/CertificateStatusBadge'
-import type { PublicCertificateResponseDto } from '../../certificates/types/certificate.types'
+import { GradeBadge } from '../../certificates/components/CertificateStatusBadge'
 import { getMyDevicesAsync } from '../api/myDevicesApi'
+import { estadoCertificado, iconoEquipo } from './DeviceStatus'
 import { HowToLink } from './HowToLink'
 import { LinkDeviceForm } from './LinkDeviceForm'
 
-// Que significa el estado del certificado, en palabras del dueño
-function estadoCertificado(c: PublicCertificateResponseDto | null) {
-  if (!c) return { texto: 'Este equipo no tiene certificado.', tono: 'text-gray-500' }
-  if (c.status === 'Vigente') return { texto: `Certificado válido hasta el ${formatearFecha(c.expiresAt)}.`, tono: 'text-green-600 dark:text-green-400' }
-  if (c.status === 'Vencido') return { texto: 'El certificado venció. Pida una nueva revisión en un taller para renovarlo.', tono: 'text-yellow-600 dark:text-yellow-400' }
-  return { texto: 'El taller anuló este certificado. Consulte con el taller.', tono: 'text-red-600 dark:text-red-400' }
-}
-
-// Mis equipos: los que el dueño agrego con el codigo que le dio el taller
+// Inicio del dueño: sus equipos y las tres cosas que puede hacer
 export function MyDevicesView() {
   const { session } = useAuth()
   const navigate = useNavigate()
   const [page, setPage] = useState(1)
   const { data, loading, error, reload } = useFetch(`mis-equipos|${page}`, () => getMyDevicesAsync(page))
-  const [linking, setLinking] = useState(false)
-  const [codigo, setCodigo] = useState('')
+  const [modal, setModal] = useState<'agregar' | 'verificar' | null>(null)
   const vacio = data !== null && data.total === 0
 
-  const verificar = (e: FormEvent) => {
-    e.preventDefault()
-    const limpio = codigo.trim().toUpperCase()
-    if (limpio) navigate(`/verificar/${limpio}`)
-  }
+  const acciones = [
+    { icono: '➕', titulo: 'Agregar un equipo', texto: 'Con los códigos que le dio el taller', onClick: () => setModal('agregar'), destacado: true },
+    { icono: '🔎', titulo: 'Verificar antes de comprar', texto: 'Revise el certificado de un equipo usado', onClick: () => setModal('verificar') },
+    { icono: '📍', titulo: 'Buscar un taller', texto: 'Talleres certificados cerca de usted', onClick: () => navigate('/talleres') },
+  ]
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-800 md:text-3xl dark:text-gray-100">
-            Hola, {session?.fullName.split(' ')[0] ?? ''} 👋
-          </h1>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            Aquí guarda sus equipos certificados: muéstrelos a quien se los quiera comprar y transfiéralos cuando los venda.
-          </p>
-        </div>
-        <Button variant="accent" onClick={() => setLinking(true)}>+ Agregar equipo</Button>
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-2xl font-bold text-gray-800 md:text-3xl dark:text-gray-100">Hola, {session?.fullName.split(' ')[0] ?? ''} 👋</h1>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Sus equipos certificados, siempre a mano.</p>
       </div>
 
-      {loading && !data && <LoadingState text="Cargando sus equipos..." />}
-      {error && <ErrorState message={error} onRetry={reload} />}
+      <div className="grid gap-3 sm:grid-cols-3">
+        {acciones.map((a) => (
+          <button key={a.titulo} onClick={a.onClick}
+            className={`flex cursor-pointer items-center gap-3 rounded-xl p-4 text-left shadow-xs transition hover:-translate-y-0.5 hover:shadow-md ${a.destacado ? 'bg-sky-500 text-white' : 'bg-white dark:bg-gray-800'}`}>
+            <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl ${a.destacado ? 'bg-white/20' : 'bg-sky-500/10'}`}>{a.icono}</span>
+            <span>
+              <span className={`block font-semibold ${a.destacado ? '' : 'text-gray-800 dark:text-gray-100'}`}>{a.titulo}</span>
+              <span className={`block text-xs ${a.destacado ? 'text-white/80' : 'text-gray-500 dark:text-gray-400'}`}>{a.texto}</span>
+            </span>
+          </button>
+        ))}
+      </div>
 
-      {/* Como agregar: abierto si no tiene equipos, plegado si ya tiene */}
-      {data && (vacio ? (
-        <section className={`${cardClass} p-6`}>
-          <h2 className="mb-1 text-lg font-bold text-gray-800 dark:text-gray-100">Agregue su primer equipo</h2>
-          <p className="mb-5 text-sm text-gray-500 dark:text-gray-400">Solo necesita dos códigos que vienen con su equipo reparado o certificado:</p>
-          <HowToLink />
-          <div className="mt-6 flex justify-end">
-            <Button variant="accent" onClick={() => setLinking(true)}>+ Agregar equipo</Button>
+      <section>
+        <h2 className="mb-3 text-lg font-bold text-gray-800 dark:text-gray-100">
+          Mis equipos {data && data.total > 0 && <span className="font-medium text-gray-400">({data.total})</span>}
+        </h2>
+
+        {loading && !data && <LoadingState text="Cargando sus equipos..." />}
+        {error && <ErrorState message={error} onRetry={reload} />}
+
+        {vacio && (
+          <div className={`${cardClass} p-6`}>
+            <p className="text-4xl">📦</p>
+            <h3 className="mt-2 text-lg font-bold text-gray-800 dark:text-gray-100">Todavía no tiene equipos</h3>
+            <p className="mb-5 text-sm text-gray-500 dark:text-gray-400">Cuando un taller certifique su equipo, agréguelo así:</p>
+            <HowToLink />
+            <div className="mt-6"><Button variant="accent" onClick={() => setModal('agregar')}>+ Agregar mi primer equipo</Button></div>
           </div>
-        </section>
-      ) : (
-        <details className={`${cardClass} group p-0`}>
-          <summary className="flex cursor-pointer list-none items-center justify-between p-4 text-sm font-medium text-gray-800 dark:text-gray-100">
-            ¿Cómo agrego otro equipo? ¿De dónde saco los códigos?
-            <span className="text-sky-500 transition group-open:rotate-45">+</span>
-          </summary>
-          <div className="px-4 pb-5"><HowToLink /></div>
-        </details>
-      ))}
+        )}
 
-      {data && data.items.length > 0 && (
-        <>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {data.items.map((d) => {
-              const c = d.certificate
-              const estado = estadoCertificado(c)
-              return (
-                <Link key={d.id} to={`/mi-cuenta/equipos/${d.id}`}
-                  className={`${cardClass} block p-5 transition hover:shadow-md ${c ? `border-l-4 ${c.status === 'Vigente' ? 'border-green-500' : c.status === 'Vencido' ? 'border-yellow-500' : 'border-red-500'}` : ''}`}>
-                  <p className="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500">{d.equipmentType}</p>
-                  <h2 className="mt-1 text-lg font-bold text-gray-800 dark:text-gray-100">{d.alias ?? `${d.brand} ${d.model}`}</h2>
-                  {d.alias && <p className="text-sm text-gray-500 dark:text-gray-400">{d.brand} {d.model}</p>}
-                  {c && (
-                    <div className="mt-3 flex flex-wrap items-center gap-2">
-                      <CertificateStatusBadge status={c.status} />
-                      <GradeBadge grade={c.grade} score={c.score} />
+        {data && data.items.length > 0 && (
+          <>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {data.items.map((d) => {
+                const c = d.certificate
+                const estado = estadoCertificado(c)
+                return (
+                  <Link key={d.id} to={`/mi-cuenta/equipos/${d.id}`}
+                    className={`${cardClass} group flex gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-md`}>
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-3xl dark:bg-gray-700/50">{iconoEquipo(d.equipmentType)}</span>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="truncate text-lg font-bold text-gray-800 dark:text-gray-100">{d.alias ?? `${d.brand} ${d.model}`}</h3>
+                      <p className="truncate text-sm text-gray-500 dark:text-gray-400">{d.equipmentType} · {d.brand} {d.model}</p>
+                      <div className="mt-3 flex flex-wrap items-center gap-2">
+                        <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${estado.fondo} ${estado.tono}`}>{estado.icono} {estado.corto}</span>
+                        {c && <GradeBadge grade={c.grade} score={c.score} />}
+                      </div>
+                      <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">{estado.texto}</p>
                     </div>
-                  )}
-                  <p className={`mt-2 text-sm ${estado.tono}`}>{estado.texto}</p>
-                  <p className="mt-3 flex flex-wrap gap-3 text-xs text-gray-500 dark:text-gray-400">
-                    <span>📎 {d.files.length} archivo(s)</span>
-                    <span>{d.showInPublicView ? '🌐 Visible para compradores' : '🔒 Info solo para usted'}</span>
-                  </p>
-                  <p className="mt-3 text-sm font-medium text-sky-600 dark:text-sky-400">Ver y editar →</p>
-                </Link>
-              )
-            })}
-          </div>
-          <Pagination page={page} pageSize={data.pageSize} total={data.total} onChange={setPage} />
-        </>
-      )}
+                    <span className="self-center text-xl text-gray-300 transition group-hover:translate-x-1 group-hover:text-sky-500">›</span>
+                  </Link>
+                )
+              })}
+            </div>
+            <Pagination page={page} pageSize={data.pageSize} total={data.total} onChange={setPage} />
+            <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
+              ¿No sabe de dónde salen los códigos? <Link to="/mi-cuenta/ayuda" className={textLinkClass}>Vea la ayuda</Link>.
+            </p>
+          </>
+        )}
+      </section>
 
-      {/* Verificar otro equipo (por ejemplo, uno que va a comprar) */}
-      <form onSubmit={verificar} className={`${cardClass} flex flex-wrap items-end gap-3 p-5`}>
-        <div className="min-w-56 flex-1">
-          <label htmlFor="codigo" className="text-sm font-medium text-gray-800 dark:text-gray-100">🔎 ¿Va a comprar un equipo? Verifique su certificado</label>
-          <input id="codigo" value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="Código debajo del QR, ej. AB12CD34EF"
-            maxLength={20} className={`${inputClass()} mt-1 font-mono uppercase`} />
-        </div>
-        <Button type="submit" variant="secondary" disabled={!codigo.trim()}>Verificar</Button>
-      </form>
-
-      <Modal title="Agregar un equipo" open={linking} onClose={() => setLinking(false)}>
-        <LinkDeviceForm onCancel={() => setLinking(false)} onSaved={(d) => { setLinking(false); navigate(`/mi-cuenta/equipos/${d.id}`) }} />
+      <Modal title="Agregar un equipo" open={modal === 'agregar'} onClose={() => setModal(null)}>
+        <LinkDeviceForm onCancel={() => setModal(null)} onSaved={(d) => { setModal(null); navigate(`/mi-cuenta/equipos/${d.id}`) }} />
+      </Modal>
+      <Modal title="Verificar un equipo antes de comprarlo" open={modal === 'verificar'} onClose={() => setModal(null)}>
+        <VerifyForm onGo={(codigo) => navigate(`/verificar/${codigo}`)} />
       </Modal>
     </div>
+  )
+}
+
+// Abre la pagina publica del certificado (la misma que se ve al escanear el QR)
+function VerifyForm({ onGo }: { onGo: (codigo: string) => void }) {
+  const [codigo, setCodigo] = useState('')
+  const enviar = (e: FormEvent) => {
+    e.preventDefault()
+    const limpio = codigo.trim().toUpperCase()
+    if (limpio) onGo(limpio)
+  }
+  return (
+    <form onSubmit={enviar} className="space-y-4">
+      <p className="text-sm text-gray-600 dark:text-gray-400">
+        Escanee el QR del equipo con la cámara del celular, o escriba el código que está debajo del QR.
+        Verá si el certificado es real, quién lo revisó y si sigue vigente.
+      </p>
+      <input value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="Ej. AB12CD34EF" maxLength={20} autoFocus
+        aria-label="Código del certificado" className={`${inputClass()} font-mono uppercase`} />
+      <div className="flex justify-end border-t border-gray-200 pt-4 dark:border-gray-700/60">
+        <Button type="submit" variant="accent" disabled={!codigo.trim()}>Ver certificado</Button>
+      </div>
+    </form>
   )
 }

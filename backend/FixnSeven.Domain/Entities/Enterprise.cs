@@ -20,4 +20,12 @@ public class Enterprise : BaseEntity   // el inquilino: NO lleva EnterpriseId
     public double? Latitude { get; set; }
     public double? Longitude { get; set; }
     public bool IsListed { get; set; }
+
+    // Metodo de pago de la mensualidad (solo marca y ultimos 4 digitos de la tarjeta)
+    public string? BillingMethod { get; set; }
+    public string? CardHolder { get; set; }
+    public string? CardBrand { get; set; }
+    public string? CardLast4 { get; set; }
+    public int? CardExpMonth { get; set; }
+    public int? CardExpYear { get; set; }
 }

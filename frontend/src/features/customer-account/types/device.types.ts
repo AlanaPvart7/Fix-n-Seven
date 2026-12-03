@@ -44,3 +44,21 @@ export interface TransferCodeResponseDto {
   transferCode: string
   expiresAt: string
 }
+
+// Mis datos (MyAccountController)
+export interface CustomerProfileResponseDto {
+  fullName: string
+  email: string
+  phone: string | null
+  createdAt: string
+}
+
+export interface UpdateCustomerProfileRequestDto {
+  fullName: string
+  phone: string | null
+}
+
+export interface ChangeCustomerPasswordRequestDto {
+  currentPassword: string
+  newPassword: string
+}

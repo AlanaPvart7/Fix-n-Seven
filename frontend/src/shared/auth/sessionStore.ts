@@ -13,7 +13,23 @@ export interface Session {
 }
 
 const KEY = 'fixnseven.session'
+const ACTIVITY_KEY = 'fixnseven.lastActivity'
 export const SESSION_EXPIRED_EVENT = 'fixnseven:session-expired'
+
+// Ultima actividad del usuario (compartida entre pestañas) para cerrar la sesion por inactividad
+export function touchActivity(at: number = Date.now()): void {
+  try { localStorage.setItem(ACTIVITY_KEY, String(at)) } catch { /* modo privado: se ignora */ }
+}
+
+export function readLastActivity(): number | null {
+  try {
+    const raw = localStorage.getItem(ACTIVITY_KEY)
+    const value = raw === null ? NaN : Number(raw)
+    return Number.isFinite(value) ? value : null
+  } catch {
+    return null
+  }
+}
 
 export function readSession(): Session | null {
   try {
@@ -32,6 +48,7 @@ export function readSession(): Session | null {
 
 export function writeSession(session: Session): void {
   localStorage.setItem(KEY, JSON.stringify(session))
+  touchActivity()
 }
 
 export function clearSession(): void {

@@ -374,6 +374,28 @@ namespace FixnSeven.Infrastructure.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<string>("BillingMethod")
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)");
+
+                    b.Property<string>("CardBrand")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<int?>("CardExpMonth")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("CardExpYear")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("CardHolder")
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)");
+
+                    b.Property<string>("CardLast4")
+                        .HasMaxLength(4)
+                        .HasColumnType("character varying(4)");
+
                     b.Property<int>("CertificateValidityDays")
                         .HasColumnType("integer");
 
@@ -434,6 +456,12 @@ namespace FixnSeven.Infrastructure.Migrations
 
                     b.ToTable("Enterprises", t =>
                         {
+                            t.HasCheckConstraint("CK_Enterprises_BillingMethod", "\"BillingMethod\" IS NULL OR \"BillingMethod\" IN ('Tarjeta','Transferencia')");
+
+                            t.HasCheckConstraint("CK_Enterprises_CardExpMonth", "\"CardExpMonth\" IS NULL OR \"CardExpMonth\" BETWEEN 1 AND 12");
+
+                            t.HasCheckConstraint("CK_Enterprises_CardLast4", "\"CardLast4\" IS NULL OR \"CardLast4\" ~ '^[0-9]{4}$'");
+
                             t.HasCheckConstraint("CK_Enterprises_Coordinates", "(\"Latitude\" IS NULL) = (\"Longitude\" IS NULL)");
 
                             t.HasCheckConstraint("CK_Enterprises_Latitude", "\"Latitude\" IS NULL OR \"Latitude\" BETWEEN -90 AND 90");
@@ -1001,6 +1029,66 @@ namespace FixnSeven.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("FixnSeven.Domain.Entities.SubscriptionPayment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("AmountUsd")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)");
+
+                    b.Property<string>("CardBrand")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("CardLast4")
+                        .HasMaxLength(4)
+                        .HasColumnType("character varying(4)");
+
+                    b.Property<Guid>("EnterpriseId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Method")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)");
+
+                    b.Property<DateTime>("PaidAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateOnly>("Period")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("PlanId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("PlanName")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
+                    b.Property<string>("Reference")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlanId");
+
+                    b.HasIndex("EnterpriseId", "Period")
+                        .IsUnique();
+
+                    b.ToTable("SubscriptionPayments", t =>
+                        {
+                            t.HasCheckConstraint("CK_SubscriptionPayments_Amount", "\"AmountUsd\" >= 0");
+
+                            t.HasCheckConstraint("CK_SubscriptionPayments_Last4", "\"CardLast4\" IS NULL OR \"CardLast4\" ~ '^[0-9]{4}$'");
+
+                            t.HasCheckConstraint("CK_SubscriptionPayments_Method", "\"Method\" IN ('Tarjeta','Transferencia')");
+                        });
+                });
+
             modelBuilder.Entity("FixnSeven.Domain.Entities.Certificate", b =>
                 {
                     b.HasOne("FixnSeven.Domain.Entities.Enterprise", null)
@@ -1256,6 +1344,21 @@ namespace FixnSeven.Infrastructure.Migrations
                         .HasForeignKey("EnterpriseId", "EquipmentId")
                         .HasPrincipalKey("EnterpriseId", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("FixnSeven.Domain.Entities.SubscriptionPayment", b =>
+                {
+                    b.HasOne("FixnSeven.Domain.Entities.Enterprise", null)
+                        .WithMany()
+                        .HasForeignKey("EnterpriseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FixnSeven.Domain.Entities.Plan", null)
+                        .WithMany()
+                        .HasForeignKey("PlanId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 #pragma warning restore 612, 618

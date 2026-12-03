@@ -4,17 +4,17 @@ import {
 } from '../../../shared/auth/sessionStore'
 import { customerLoginAsync, customerRegisterAsync, loginAsync, registerEnterpriseAsync } from '../api/authApi'
 import type { LoginRequestDto, RegisterCustomerRequestDto, RegisterEnterpriseRequestDto } from '../types/auth.types'
-import { AuthContext } from './authContext'
+import { AuthContext, type SessionEndReason } from './authContext'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(() => readSession())
-  const [sessionExpired, setSessionExpired] = useState(false)
+  const [sessionEnded, setSessionEnded] = useState<SessionEndReason>(null)
 
   // El interceptor de Axios avisa cuando la API responde 401: se cierra la sesion en toda la app
   useEffect(() => {
     const onExpired = () => {
       setSession(null)
-      setSessionExpired(true)
+      setSessionEnded('expired')
     }
     window.addEventListener(SESSION_EXPIRED_EVENT, onExpired)
     return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired)
@@ -23,14 +23,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const start = (next: Session): Session => {
     writeSession(next)
     setSession(next)
-    setSessionExpired(false)
+    setSessionEnded(null)
     return next
   }
 
   const value = {
     session,
     isAuthenticated: session !== null,
-    sessionExpired,
+    sessionEnded,
     loginEmployee: async (dto: LoginRequestDto) => {
       const r = await loginAsync(dto)
       return start(sessionFromToken(r.token, r.expiresAt, r.role))
@@ -47,11 +47,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const r = await customerRegisterAsync(dto)
       return start(sessionFromToken(r.token, r.expiresAt, 'Customer'))
     },
-    logout: () => {
+    logout: (reason: 'idle' | 'manual' = 'manual') => {
       clearSession()
       setSession(null)
+      setSessionEnded(reason === 'idle' ? 'idle' : null)
     },
-    dismissExpired: () => setSessionExpired(false),
+    updateSessionName: (fullName: string) => {
+      if (!session) return
+      start({ ...session, fullName })
+    },
+    dismissExpired: () => setSessionEnded(null),
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
